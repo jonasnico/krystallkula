@@ -3,6 +3,29 @@ require_relative "../../lib/pilot_questions"
 require_relative "../../lib/pilot_result_check"
 
 class PilotResultCheckTest < ActiveSupport::TestCase
+  test "suggests Ja for uppercase original post text from the start of the Oslo date window" do
+    travel_to(Time.zone.local(2026, 12, 24)) do
+      post = trump_post("Wed, 23 Dec 2026 23:00:00 +0000", "original", "<p>MERRY <strong>CHRISTMAS</strong>!</p>")
+      assert_equal [ "Ja", "https://truthsocial.com/@realDonaldTrump/123" ], check(:trump) { trump_feed(post) }
+      assert_raises(PilotResultCheck::Pending) { check(:trump) { trump_feed } }
+      assert_raises(PilotResultCheck::SourceError) { check(:trump) { "<html/>" } }
+    end
+  end
+
+  test "leaves the Trump result manual if the closed window has no qualifying post" do
+    travel_to(Time.zone.local(2026, 12, 26)) do
+      time = "Thu, 24 Dec 2026 12:00:00 +0000"
+      ignored = [
+        trump_post("Wed, 23 Dec 2026 22:59:59 +0000", "original", "<p>MERRY CHRISTMAS</p>"),
+        trump_post("Fri, 25 Dec 2026 23:00:00 +0000", "original", "<p>MERRY CHRISTMAS</p>"),
+        trump_post(time, "repost", "<p>MERRY CHRISTMAS</p>"),
+        trump_post(time, "quote", "<p>MERRY CHRISTMAS</p>"),
+        trump_post(time, "original", "<p>Merry Christmas<img alt='MERRY CHRISTMAS'></p><blockquote><p>MERRY CHRISTMAS</p></blockquote>")
+      ]
+      assert_nil check(:trump) { trump_feed(*ignored) }
+    end
+  end
+
   test "treats only a successful zero count as no earthquakes and waits until readout" do
     travel_to Time.zone.local(2026, 12, 28, 17, 59) do
       assert_raises(PilotResultCheck::Pending) { check(:earthquakes) { flunk "queried early" } }
@@ -66,6 +89,26 @@ class PilotResultCheckTest < ActiveSupport::TestCase
   end
 
   private
+
+    def trump_feed(*items)
+      <<~XML
+        <rss xmlns:archive="https://www.trumpstruth.org/rss-extensions" xmlns:truth="https://truthsocial.com/ns">
+          <channel>#{items.join}</channel>
+        </rss>
+      XML
+    end
+
+    def trump_post(date, type, html)
+      <<~XML
+        <item>
+          <pubDate>#{date}</pubDate>
+          <archive:postType>#{type}</archive:postType>
+          <truth:originalUrl>https://truthsocial.com/@realDonaldTrump/123</truth:originalUrl>
+          <description><![CDATA[#{html}]]></description>
+        </item>
+      XML
+    end
+
     def check(key, &fetch)
       PilotResultCheck.call(key, PilotQuestions::ENTRIES.fetch(key), fetch: fetch)
     end

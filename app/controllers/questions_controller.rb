@@ -3,7 +3,7 @@ class QuestionsController < ApplicationController
   before_action :require_editable_question, only: %i[edit confirm_deletion]
 
   def index
-    @questions = Question.order(created_at: :desc)
+    @questions = Question.where(archived_at: nil).order(created_at: :desc)
   end
 
   def show

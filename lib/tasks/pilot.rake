@@ -29,6 +29,19 @@ namespace :pilot do
           puts "La inn: #{title}"
         end
       end
+
+      Question.where(author: host, title: PilotQuestions::REPLACED_TITLES, archived_at: nil).find_each do |legacy|
+        legacy.with_lock do
+          next if legacy.archived_at?
+
+          retirement = { archived_at: Time.current }
+          unless legacy.resolved? || legacy.cancelled?
+            retirement.merge!(cancelled_at: retirement.fetch(:archived_at), cancellation_reason: "Spørsmålet er erstattet i piloten.")
+          end
+          legacy.update!(retirement)
+          puts "Tok ut av sentralen: #{legacy.title}"
+        end
+      end
     end
   end
 

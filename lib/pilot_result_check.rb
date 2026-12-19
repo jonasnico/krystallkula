@@ -7,6 +7,8 @@ class PilotResultCheck
   class SourceError < StandardError; end
 
   RENT_URL = "https://data.ssb.no/api/pxwebapi/v2/tables/09895"
+  TRUMP_FEED = "https://www.trumpstruth.org/feed?start_date=2026-12-23&end_date=2026-12-26&limit=500"
+  TRUMP_NAMESPACES = { "archive" => "https://www.trumpstruth.org/rss-extensions", "truth" => "https://truthsocial.com/ns" }.freeze
 
   def self.call(key, entry, fetch: method(:fetch))
     return unless entry.key?(:check_after)
@@ -15,6 +17,8 @@ class PilotResultCheck
     index, evidence = case key
     when :rent
       rent(fetch)
+    when :trump
+      trump(fetch.call(TRUMP_FEED))
     when :earthquakes
       count = fetch.call(entry.fetch(:source_url)).strip
       raise SourceError, "USGS returnerte ikke et gyldig antall" unless count.match?(/\A\d+\z/)
@@ -27,7 +31,37 @@ class PilotResultCheck
     else
       raise ArgumentError, "Ukjent fasitsjekk: #{key}"
     end
-    [ entry.fetch(:answers).fetch(index), evidence ]
+    [ entry.fetch(:answers).fetch(index), evidence ] unless index.nil?
+  end
+
+  def self.trump(xml)
+    feed = Nokogiri::XML(xml) { |config| config.strict.nonet }
+    channel = feed.at_xpath("/rss/channel")
+    raise SourceError, "Trump-arkivet returnerte ikke en gyldig RSS-kanal" unless channel
+
+    start_at = Time.zone.local(2026, 12, 24)
+    end_at = Time.zone.local(2026, 12, 26)
+    channel.xpath("item").each do |item|
+      next unless item.at_xpath("archive:postType", TRUMP_NAMESPACES)&.text == "original"
+
+      date = item.at_xpath("pubDate")&.text
+      raise SourceError, "Trump-arkivet mangler publiseringstidspunkt" if date.blank?
+      next unless (start_at...end_at).cover?(Time.rfc2822(date))
+
+      original_url = item.at_xpath("truth:originalUrl", TRUMP_NAMESPACES)&.text
+      next unless original_url&.match?(%r{\Ahttps://truthsocial\.com/@realDonaldTrump/\d+\z}i)
+
+      description = Nokogiri::HTML.fragment(item.at_xpath("description")&.text.to_s)
+      description.css("blockquote, script, style").remove
+      description.css("br").each { |br| br.replace("\n") }
+      return [ 0, original_url ] if description.css("p").any? { |paragraph| paragraph.text.match?(/\bMERRY CHRISTMAS\b/) }
+    end
+
+    raise Pending, "ingen bekreftede treff ennå; julevinduet er fortsatt åpent" if Time.current < end_at
+
+    nil
+  rescue Nokogiri::XML::SyntaxError, ArgumentError
+    raise SourceError, "Trump-arkivet returnerte ugyldige data"
   end
 
   def self.rent(fetch)

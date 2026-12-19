@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_19_173900) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_174900) do
   create_table "answer_options", force: :cascade do |t|
     t.integer "question_id", null: false
     t.string "label", null: false
@@ -50,6 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_173900) do
     t.string "cancellation_reason"
     t.integer "revision", default: 0, null: false
     t.text "result_rule"
+    t.datetime "archived_at"
     t.index ["author_id"], name: "index_questions_on_author_id"
     t.index ["result_option_id"], name: "index_questions_on_result_option_id"
   end

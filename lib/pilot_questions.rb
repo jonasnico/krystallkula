@@ -1,4 +1,9 @@
 module PilotQuestions
+  REPLACED_TITLES = [
+    "Måler Blindern minst 5 cm snø på bakken kl. 07.00 på julaften 2026?",
+    "Hvilket navn står først på SSBs liste over guttenavn i 2026?"
+  ].freeze
+
   ENTRIES = {
     rent: {
       title: "Koster en toroms over 12 000 kr i måneden i snitt?",
@@ -13,7 +18,8 @@ module PilotQuestions
       deadline: [ 2026, 12, 23, 23, 59 ],
       source_url: "https://truthsocial.com/@realDonaldTrump",
       result_rule: "Ja hvis Trump skriver «MERRY CHRISTMAS» med store bokstaver i et eget Truth Social-innlegg 24. eller 25. desember 2026, norsk tid. Delinger og tekst i bilder teller ikke.",
-      answers: %w[Ja Nei]
+      answers: %w[Ja Nei],
+      check_after: [ 2026, 12, 24 ]
     },
     earthquakes: {
       title: "Registrerer USGS minst ett jordskjelv med styrke 6,0 eller høyere i julehelgen?",
