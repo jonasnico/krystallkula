@@ -11,7 +11,8 @@ På `/` står et norsk administrasjonsbygg fra 1970-tallet
 sett i snitt. Vinduene er innganger, ikke pynt. De samme romnumrene finnes på
 en lesbar etasjetavle ved siden av bygget, under på mobil. Den åpne tjenesten
 står først på tavla og er en vanlig lenke. Delte invitasjoner og spørsmål skal
-gå rett til tjenesten, aldri via en obligatorisk omvisning.
+gå rett til tjenesten, aldri via en obligatorisk omvisning. Bygget er åpent
+for alle. Spåtelefonen krever at du er invitert spiller eller ansatt.
 
 | Kontor | Leietaker | Funksjon |
 | --- | --- | --- |
@@ -63,8 +64,8 @@ være tørr og hjelpsom. Vitsen går på etaten, aldri på den som bommet.
 | Låst | Skjebnen tenker. Svarene er låst. | Se hvem som spådde hva |
 | Avgjort | Fasiten har ringt | Les fasit og egen spådom uten ekstra trykk |
 | Avlyst | Brutt forbindelse · Avlyst: [grunn] | Til spåsentralen |
-| Vert | Sentralbordoperatør | Innkalling til seanse |
-| Utløpt | Lenka virker ikke lenger. | Be verten om en ny lenke |
+| Ansatt | Ansattinngang | Logg inn |
+| Utløpt | Lenka virker ikke lenger. | Be en ansatt om en ny lenke |
 | 404 | Denne siden finnes ikke. Vi burde ha forutsett det. | Til spåsentralen |
 | Driftsfeil | Vi har mistet kontakten med den andre siden. | Prøv igjen |
 
@@ -114,7 +115,7 @@ Test med 320 px, skjermtastatur, stor skrift og faktisk nettleser i chat.
 - Etter fristen vises alternativene i samme rekkefølge, også null svar.
   Vis antall, proporsjon og navn. Bare forfatteren publiserer fasit. Skill
   riktig svar fra flertallet. Vis treff, bom eller «Du spådde ikke denne gangen».
-- Verten kan endre eller slette før første svar og før fristen. Deretter
+- Ansatte kan endre eller slette før første svar og før fristen. Deretter
   kan et uavgjort spørsmål avlyses med offentlig grunn på maks 200 tegn.
   Ikke slett spådommene. Vis en egen bekreftelsesside for begge handlinger.
 
@@ -170,4 +171,4 @@ Lever fem forslag som tekst, uten å skrive til databasen. For hvert forslag:
 ett uventet spørsmål, gjensidig utelukkende og uttømmende svar, frist i norsk
 tid før utfallet kan bli kjent, offentlig HTTPS-kilde og en setning om hvordan
 forfatteren leser av fasiten. Oppgi hva som skjer ved delt førsteplass eller
-manglende tall. Merk kilder som ikke er kontrollert. Verten godkjenner før bruk.
+manglende tall. Merk kilder som ikke er kontrollert. En ansatt godkjenner før bruk.
