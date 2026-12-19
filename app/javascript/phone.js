@@ -13,7 +13,13 @@ const visions = [
   "Jeg ser et langt og lykkelig liv. Batteriet er på 4 prosent.",
   "En melding fra fortiden er på vei. Du har glemt å melde deg ut av klassechatten.",
   "Det blir opphold. Hvor lenge du må vente på bussen, er en annen sak.",
-  "En gammel flamme vender tilbake. Husk å rense lofilteret."
+  "En gammel flamme vender tilbake. Husk å rense lofilteret.",
+  "Jeg ser kø på E18. Fremtiden ligger i venstre felt og kommer heller ingen vei.",
+  "Vaffelpresset øker. Etaten har satt fram et ekstra jern.",
+  "Fremtiden skulle vært klar før fellesferien. Den ble sendt på høring.",
+  "Det blir glatt ved postkassa. Etaten strør så snart det er ført i protokollen.",
+  "Jeg ser en pakke på vei. Orakelet har samme sporingsnummer som deg.",
+  "Det blir dugnad på lørdag. Etaten stiller med én rive og tre observatører."
 ];
 let vision = Math.floor(Math.random() * visions.length);
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");

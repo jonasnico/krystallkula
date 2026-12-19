@@ -14,7 +14,7 @@ Keep status updates local unless explicitly asked to publish.
 | ID | Status | Task | Done when |
 | --- | --- | --- | --- |
 | K01 | Done | [Stress-test the phone](DESIGN.md#nå-prøv-de-vanskelige-skjermene) | Check empty and long content at 320 and 928 px. Report reproducible issues. Change only `application.css` and only for confirmed defects. |
-| K02 | Ready | [Expand the oracle](DESIGN.md#nå-utvid-orakelets-repertoar) | Add six lines to `visions` in `app/javascript/phone.js`. Verify a full cycle without repeats or changes to an unsent pick. |
+| K02 | Done | [Expand the oracle](DESIGN.md#nå-utvid-orakelets-repertoar) | Add six lines to `visions` in `app/javascript/phone.js`. Verify a full cycle without repeats or changes to an unsent pick. |
 | K03 | Ready | [Draft five predictions](DESIGN.md#senere-lag-en-spørsmålsbank-til-gjennomgang) | Include two outcomes knowable within a week. Return sourced proposals in chat for approval. No code, seeds or publishing. |
 | K04 | Ready | Add eight playful nicknames | Extend only `names` in `app/javascript/phone.js`. Keep names unique and within `User::NICKNAME_LIMIT`. Verify suggestions are editable and never submit the form. |
 
