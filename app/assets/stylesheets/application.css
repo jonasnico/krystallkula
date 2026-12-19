@@ -1,18 +1,50 @@
+:root {
+  --fir: #103d34;
+  --enamel: #1c5147;
+  --cream: #fff0c6;
+  --ink: #332117;
+  --amber: #ffca64;
+  --orange: #f57926;
+  --phosphor: #c2ffb9;
+  --error: #872009;
+  --display: Georgia, serif;
+  --mono: "Courier New", monospace;
+  --target: 3rem;
+  --field-radius: 0.5rem;
+  --key-radius: 0.75rem;
+
+  background: var(--fir) url("wallpaper.svg");
+  font: 100%/1.5 "Helvetica Neue", Arial, sans-serif;
+  accent-color: var(--fir);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
-  max-inline-size: 40rem;
-  margin: 1.5rem auto;
-  padding-inline: 1rem;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  max-inline-size: 44rem;
+  margin: 0 auto;
+  padding: clamp(0.75rem, 3vw, 2rem) 0.75rem 3rem;
+  color: var(--cream);
+  overflow-wrap: anywhere;
 }
 
 header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
   padding-block-end: 1rem;
-  border-block-end: 1px solid #999;
+}
+
+.wordmark {
+  gap: 0.5rem;
+  font: italic 900 clamp(2rem, 8vw, 2.75rem)/1 var(--display);
+  letter-spacing: -0.07em;
+  text-decoration: none;
+  text-shadow: 0 2px #b3441a, 0 4px #502416;
 }
 
 .account {
@@ -20,22 +52,123 @@ header {
   flex-wrap: wrap;
   align-items: center;
   justify-content: end;
-  gap: 0.5rem;
-  overflow-wrap: anywhere;
+  margin-inline-start: auto;
+  gap: 0.5rem 1rem;
+}
+
+main {
+  color: var(--ink);
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--cream);
+  border-block-start: 0.5rem solid var(--orange);
+  border-radius: 1.25rem;
+  box-shadow: 0 5px #b58b55, 0 8px var(--ink);
+}
+
+main > :first-child {
+  margin-block-start: 0;
+}
+
+h1, h2, legend, time, .questions span {
+  color: var(--fir);
+  font-family: var(--mono);
+  font-weight: bold;
+}
+
+h1, h2 {
+  line-height: 1.15;
+  text-wrap: balance;
+  letter-spacing: -0.04em;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: var(--target);
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fir);
+  outline-offset: 3px;
+}
+
+header :focus-visible {
+  outline-color: var(--amber);
+}
+
+[role="alert"], [role="status"] {
+  padding: 0.75rem 1rem;
+  border-radius: var(--field-radius);
+  font-weight: bold;
+}
+
+[role="alert"] {
+  border: 2px solid;
+  color: var(--error);
+}
+
+ul[role="alert"] {
+  padding-inline-start: 2rem;
+}
+
+[role="status"] {
+  background: var(--fir);
+  color: var(--phosphor);
 }
 
 input, button {
   font: inherit;
+  color: inherit;
 }
 
-button, input:not([type="radio"], [type="checkbox"]) {
-  box-sizing: border-box;
-  min-block-size: 3rem;
-  padding-inline: 0.75rem;
+button, input:where(:not([type="radio"], [type="checkbox"], [type="hidden"])) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--target);
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--field-radius);
+}
+
+.field input:not([type="checkbox"], [type="radio"], [type="hidden"]) {
+  inline-size: 100%;
+  background: #fff9e5;
+  box-shadow: inset 0 2px 3px #33211733;
+}
+
+button, input[type="submit"], .option {
+  background: linear-gradient(#fff6dc, #f7dfaf);
+  color: var(--ink);
+  border-radius: var(--key-radius);
+  box-shadow: 0 3px #b58b55, 0 5px var(--ink);
+  cursor: pointer;
+  font-weight: bold;
+  white-space: normal;
+}
+
+input[type="submit"] {
+  background: linear-gradient(var(--enamel), var(--fir));
+  color: var(--cream);
+  box-shadow: 0 4px var(--ink);
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .fields, .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -43,15 +176,30 @@ button, input:not([type="radio"], [type="checkbox"]) {
   gap: 0.25rem;
 }
 
-.fields > input[type="submit"] {
-  justify-self: start;
+label, legend {
+  font-weight: bold;
 }
 
 .option {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  min-block-size: 3rem;
+  gap: 0.75rem;
+  min-block-size: var(--target);
+  margin-block: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--ink);
+}
+
+.option input {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+}
+
+.option:has(:checked) {
+  background: var(--amber);
+  box-shadow: inset 0 2px 3px #84491955, 0 2px var(--ink);
 }
 
 .questions li {
@@ -60,4 +208,5 @@ button, input:not([type="radio"], [type="checkbox"]) {
 
 .questions span {
   display: block;
+  font-size: 0.875rem;
 }

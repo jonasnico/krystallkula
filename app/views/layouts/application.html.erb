@@ -4,6 +4,7 @@
     <title><%= content_for(:title) || "Krystallkula" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="application-name" content="Krystallkula">
+    <meta name="theme-color" content="#103d34">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -20,7 +21,10 @@
 
   <body>
     <header>
-      <%= link_to "Krystallkula", root_path %>
+      <%= link_to root_path, class: "wordmark" do %>
+        <%= image_tag "/icon.svg", alt: "", size: "48x48" %>
+        Krystallkula
+      <% end %>
       <% if authenticated? %>
         <div class="account">
           <% if Current.user.host? %>
