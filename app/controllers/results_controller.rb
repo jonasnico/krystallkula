@@ -7,6 +7,7 @@ class ResultsController < ApplicationController
     end
 
     if saved
+      flash[:chime] = "award"
       redirect_to question, notice: "Fasiten er publisert.", status: :see_other
     else
       redirect_to question, alert: question.errors.full_messages.to_sentence, status: :see_other

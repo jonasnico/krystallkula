@@ -3,24 +3,25 @@
 <% if @invitation.user %>
   <div class="glass">
     <%= render "layouts/signal", label: "Personlig linje" %>
-    <h1>Hei, <%= @invitation.user.nickname %>!</h1>
-    <p class="sub">Vi har funnet linja di igjen. Alle spådommene dine er i behold.</p>
+    <h1>Hei, <%= @invitation.user.nickname %>! Vi fant deg i kartoteket.</h1>
+    <p class="sub">Du beholder spådommene dine. Lenka virker én gang.</p>
   </div>
   <%= form_with url: invitation_path, class: "fields keys" do |form| %>
     <%= hidden_field_tag :token, @token %>
-    <%= form.submit "Fortsett med profilen min" %>
+    <%= form.submit "Fortsett som #{@invitation.user.nickname}" %>
   <% end %>
 <% else %>
   <div class="glass">
-    <%= render "layouts/signal", label: "Ny linje" %>
+    <%= render "layouts/signal", label: "Spåsentralen" %>
     <h1>Hvem har jeg på tråden?</h1>
-    <p class="sub">Velg et spånavn. Folkeregisteret har ingen makt her.</p>
+    <p id="message" class="sub">Velg et spånavn. Folkeregisteret har ingen makt her.</p>
   </div>
   <%= form_with model: @player, url: invitation_path, class: "fields keys" do |form| %>
     <%= hidden_field_tag :token, @token %>
     <div class="field">
-      <%= form.label :nickname, "Kallenavn" %>
+      <%= form.label :nickname, "Spånavn" %>
       <%= form.text_field :nickname, required: true, maxlength: User::NICKNAME_LIMIT, autocomplete: "nickname",
+            placeholder: "F.eks. Tåke-Tor",
             autofocus: @player.errors.any?, aria: { invalid: (@player.errors.any? || nil), describedby: "nickname-help" } %>
       <small id="nickname-help">Det er dette navnet gjengen ser. Du trenger ikke e-post eller passord.</small>
       <% if @player.errors.any? %>

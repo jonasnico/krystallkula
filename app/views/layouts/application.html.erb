@@ -4,14 +4,17 @@
 
   <body>
     <header>
-      <svg class="mini" viewBox="0 0 68 60" aria-hidden="true">
-        <circle cx="34" cy="30" r="26" fill="#f77b39" stroke="#ffca64" stroke-width="3"/>
-        <path d="M10 30Q34 3 58 30Q34 57 10 30Z" fill="#fff0c6" stroke="#103d34" stroke-width="2"/>
-        <circle cx="34" cy="30" r="11" fill="#103d34"/>
-        <path d="M34 20Q35 29 41 30Q35 31 34 40Q33 31 27 30Q33 29 34 20" fill="#fff0c6"/>
-      </svg>
-      <%= render "layouts/poster" %>
+      <button type="button" class="instrument watch" aria-label="Se inn i kula" disabled>
+        <svg class="mini iris" viewBox="0 0 68 60" aria-hidden="true">
+          <circle cx="34" cy="30" r="26" fill="#f77b39" stroke="#ffca64" stroke-width="3"/>
+          <path d="M10 30Q34 3 58 30Q34 57 10 30Z" fill="#fff0c6" stroke="#103d34" stroke-width="2"/>
+          <circle cx="34" cy="30" r="11" fill="#103d34"/>
+          <path d="M34 20Q35 29 41 30Q35 31 34 40Q33 31 27 30Q33 29 34 20" fill="#fff0c6"/>
+        </svg>
+        <%= render "layouts/poster" %>
+      </button>
       <div class="wordmark">Spådomsetaten</div>
+      <p class="service">Rikstelefonen til det hinsidige</p>
       <div class="header-links">
         <%= link_to root_path, class: "portal-link" do %>
           <%= image_tag "icon.svg", alt: "", size: "28x28" %>
@@ -19,22 +22,27 @@
         <% end %>
         <%= render "layouts/account" %>
       </div>
+      <p class="slogan">Vi setter deg over til fremtiden. Den svarer når det passer den.</p>
     </header>
-    <main>
+    <main data-chime="<%= flash[:chime] %>">
       <%= render "layouts/receiver" %>
       <div class="hardware">
-        <strong>Spåtelefonen</strong>
+        <button type="button" class="plate instrument" disabled>Spåtelefonen</button>
         <span class="speaker"></span>
-        <button type="button" id="sound" hidden aria-pressed="false">Lyd av</button>
+        <div class="hardware-switches">
+          <button type="button" id="zero" hidden><b>0</b> Orakelet</button>
+          <button type="button" id="sound" hidden aria-pressed="false">Lyd av</button>
+        </div>
       </div>
-      <div id="oracle" class="ticket" role="status"></div>
+      <aside id="oracle" class="ticket" role="status"></aside>
       <%= tag.div(flash[:alert], role: "alert") if flash[:alert] %>
       <%= tag.div(flash[:notice], class: "ticket", role: "status") if flash[:notice] %>
       <%= yield %>
-      <nav class="controls" aria-label="Sentralbord">
-        <button type="button" id="zero" class="key" hidden><b>0</b> Orakelet</button>
-        <%= link_to "Sentralen", spaatelefonen_path, class: "key" if authenticated? && !current_page?(spaatelefonen_path) %>
-      </nav>
+      <% if authenticated? && !current_page?(spaatelefonen_path) %>
+        <nav class="controls" aria-label="Sentralbord">
+          <%= link_to "Til spåsentralen", spaatelefonen_path, id: "home", class: "key" %>
+        </nav>
+      <% end %>
     </main>
   </body>
 </html>

@@ -1,9 +1,10 @@
 <fieldset>
-  <legend><%= legend %></legend>
-  <%= form.collection_radio_buttons :answer_option_id, @question.answer_options, :id, :label do |option| %>
-    <%= option.label class: "option" do %>
-      <%= option.radio_button required: true %>
-      <%= option.text %>
+  <legend class="<%= local_assigns[:hide_legend] ? "sr" : nil %>"><%= legend %></legend>
+  <% @question.answer_options.each_with_index do |option, index| %>
+    <%= tag.label class: "option", data: { digit: (index + 1 if index < 9), label: option.label, prefix: local_assigns[:line_prefix] || "Jeg ser ... " } do %>
+      <span class="digit" aria-hidden="true"><%= index + 1 %></span>
+      <span><%= option.label %></span>
+      <%= form.radio_button :answer_option_id, option.id, required: true %>
     <% end %>
   <% end %>
 </fieldset>

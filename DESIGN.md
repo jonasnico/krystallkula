@@ -41,6 +41,11 @@ stille. Små hemmeligheter skal være frivillige, også for førstegangsbesøken
 
 Spådomsetaten er avsenderen. Spåtelefonen står på typeskiltet.
 Øyet og «Til Krystallkula» viser veien tilbake til portalen.
+Bruk [spaatelefonen-v2.html](spaatelefonen-v2.html) som referanse for stil,
+animasjoner, samspill og ordlyd i Spåtelefonen — med to faste unntak:
+både lydknappen og «0 Orakelet» sitter øverst i `.hardware` ved telefonrøret som
+mekaniske spesialknapper (mens bunnen er forbeholdt navigasjon til sentralen),
+og vi bruker «ansatt» (ikke «vert») for den interne `host`-rollen.
 
 Operatøren tar klarsyn på største
 alvor, selv når saken gjelder tre centimeter snø på Blindern. Målet er at en venn
@@ -78,8 +83,10 @@ Ikke vis en kvittering før lagring er bekreftet.
 
 Ett apparat med ett display og ett sett taster. Ingen ekstra kort inni telefonen.
 Øverst står aktuell linje, deretter spørsmålet og nødvendig kontekst. Tastene
-under viser valgene. Mørk tast er neste hovedhandling. Nederst sitter alltid
-0 og en vei til sentralen fra undersidene. Lydknappen sitter ved typeskiltet.
+under viser valgene. Mørk tast er neste hovedhandling. Lydknappen og «0 Orakelet»
+sitter øverst ved typeskiltet og telefonrøret, mens bunnen er forbeholdt
+navigasjon tilbake til sentralen fra undersidene. Når et påskeegg eller orakelet
+åpner en lapp, står telefonrøret av gaffelen til man trykker «Legg på».
 Ingen funksjon skal kreve at man husker et nummer.
 
 | Materiale | Farge | Bruk |
@@ -111,7 +118,7 @@ Test med 320 px, skjermtastatur, stor skrift og faktisk nettleser i chat.
   delbar gruppemelding. Utlogging må forklare hvordan man kommer tilbake.
 - Alle spillere kan stille spørsmål. Krev to ulike svar, fremtidig frist i
   `Europe/Oslo` og HTTPS-kilde. Vis `DD.MM.YYYY kl. HH:MM norsk tid`.
-- Et trykk velger. Først «Ring inn spådommen» sender. Vis siste lagrede valg. Før
+- Et trykk velger. Først «Avgi spådom» sender. Vis siste lagrede valg. Før
   fristen er andres svar hemmelige, også ved avlysning. Ikke send dem til klienten.
 - Etter fristen vises alternativene i samme rekkefølge, også null svar.
   Vis antall, proporsjon og navn. Bare forfatteren publiserer fasit. Skill

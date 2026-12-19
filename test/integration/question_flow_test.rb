@@ -90,8 +90,8 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
       follow_redirect!
 
       assert_select "[role=alert]", text: "Fristen har gått ut."
-      assert_select "#pick-tallies li", text: /Søndag: 1\s+\(Kari\)/
-      assert_select "p", text: "Svarene er låst. Vi venter på fasiten."
+      assert_select "#pick-tallies li", text: /Søndag\s+1 av 1\s+Kari/
+      assert_select "p", text: "Svarene er låst. Skjebnen har ikke oppgitt ventetid."
       assert_equal @sunday, @question.picks.find_by!(user: @player).answer_option
     end
   end
@@ -132,12 +132,12 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
     travel_to @locks_at do
       post question_result_path(@question), params: { result: { answer_option_id: @saturday.id } }
       follow_redirect!
-      assert_select "p", text: /Du bommet/
+      assert_select "p", text: /Bom\./
       assert_select ".winner meter[value='1'][max='2']"
 
       sign_in_as(@player)
       get question_path(@question)
-      assert_select "p", text: /Full klaff/
+      assert_select "p", text: /Fulltreffer!/
     end
   end
 
@@ -183,7 +183,7 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
     sign_in_as(@author)
 
     get question_path(@question)
-    assert_select "a[href='#{confirm_deletion_question_path(@question)}']", text: "Slett"
+    assert_select "a[href='#{confirm_deletion_question_path(@question)}']", text: "Slett spørsmål …"
     assert_no_difference("Question.count") { get confirm_deletion_question_path(@question) }
     assert_response :success
 
@@ -236,13 +236,13 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
     assert_select "#pick-tallies", count: 0
 
     get spaatelefonen_path
-    assert_select ".questions li span", text: "Avlyst"
+    assert_select ".questions li span", text: "Brutt forbindelse · Avlyst"
 
     sign_in_as(@player)
     submit_pick(@saturday)
     follow_redirect!
     assert_select "[role=alert]", text: "Spørsmålet er avlyst."
-    assert_select "p", text: "Ditt svar: Søndag"
+    assert_select "p", text: "Din spådom: Søndag"
     assert_equal @sunday, @question.picks.sole.answer_option
 
     travel_to @locks_at do
@@ -250,7 +250,7 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
       post question_result_path(@question), params: { result: { answer_option_id: @saturday.id } }
       follow_redirect!
       assert_select "[role=alert]", text: "Spørsmålet er avlyst."
-      assert_select "#pick-tallies li", text: /Søndag: 1\s+\(Kari\)/
+      assert_select "#pick-tallies li", text: /Søndag\s+1 av 1\s+Kari/
       assert_nil @question.reload.result_option
     end
   end
@@ -259,7 +259,7 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
     sign_in_as(@author)
     travel_to @locks_at do
       get question_path(@question)
-      assert_select "a[href='#{new_question_cancellation_path(@question)}']", text: "Avlys"
+      assert_select "a[href='#{new_question_cancellation_path(@question)}']", text: "Avlys spørsmål …"
       assert_select "a[href='#{confirm_deletion_question_path(@question)}']", count: 0
 
       patch question_path(@question), params: { question: { locks_at: 1.day.from_now } }

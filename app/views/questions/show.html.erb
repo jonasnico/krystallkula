@@ -1,10 +1,10 @@
 <% status_label =
   if @question.cancelled?
-    "Avlyst"
+    "Brutt forbindelse"
   elsif @question.resolved?
-    "Fasiten er klar"
+    "Fasiten har ringt"
   elsif @locked
-    "Venter på fasit"
+    "Skjebnen tenker"
   else
     "Åpen linje"
   end %>
@@ -12,43 +12,46 @@
 <div class="glass">
   <%= render "layouts/signal", label: status_label %>
   <h1><%= @question.title %></h1>
-  <p class="sub">Frist: <%= oslo_time_tag @question.locks_at %> norsk tid</p>
-  <p><%= link_to "Se kilden", @question.source_url, target: "_blank", rel: "noopener noreferrer" %></p>
 
   <% if @question.cancelled? %>
     <p class="notice"><strong>Avlyst:</strong> <%= @question.cancellation_reason %></p>
   <% elsif @locked %>
     <% if @question.resolved? %>
-      <p class="verdict"><strong>Fasit:</strong> <%= @question.result_option.label %></p>
+      <p class="verdict award"><strong>Fasit:</strong> <%= @question.result_option.label %></p>
       <% if @pick %>
-        <p class="sub"><%= @pick.answer_option_id == @question.result_option_id ? "Du så det komme! Full klaff." : "Du bommet. Kula skylder på dårlig dekning." %></p>
+        <p class="sub award"><%= @pick.answer_option_id == @question.result_option_id ? "Fulltreffer! Klarsynet er herved godkjent." : "Bom. Vi mistenker atmosfæriske forstyrrelser." %></p>
       <% else %>
-        <p class="sub">Du spådde ikke denne gangen.</p>
+        <p class="sub award">Du spådde ikke denne gangen.</p>
       <% end %>
     <% else %>
-      <p class="sub">Svarene er låst. Vi venter på fasiten.</p>
+      <p class="sub">Svarene er låst. Skjebnen har ikke oppgitt ventetid.</p>
     <% end %>
   <% else %>
-    <p class="sub">Sentralen har taushetsplikt. Andres svar vises etter fristen.</p>
+    <p class="sub">Andres spådommer er hemmelige frem til fristen.</p>
   <% end %>
 
-  <% if @pick && (@locked || @question.cancelled?) %>
-    <p class="sub">Ditt svar: <strong><%= @pick.answer_option.label %></strong></p>
+  <% if @pick %>
+    <p class="notice">Din spådom: <strong><%= @pick.answer_option.label %></strong></p>
   <% end %>
+
+  <p class="sub">Frist: <%= oslo_time_tag @question.locks_at %> norsk tid</p>
+  <p><%= link_to "Se den jordiske kilden", @question.source_url, target: "_blank", rel: "noopener noreferrer" %></p>
 
   <% if @locked %>
-    <h2>Slik svarte gjengen</h2>
     <% total = @picks_by_option.values.sum(&:size) %>
+    <h2><%= total.positive? ? "Slik spådde de klarsynte" : "Ingen rakk å spå." %></h2>
     <ul id="pick-tallies">
       <% @question.answer_options.each do |option| %>
         <% picks = @picks_by_option.fetch(option.id, []) %>
         <% nicknames = picks.filter_map { |pick| pick.user.nickname } %>
-        <li class="<%= "winner" if option.id == @question.result_option_id %>">
+        <% hit = option.id == @question.result_option_id %>
+        <li class="<%= "winner" if hit %>">
           <div class="tally-row">
-            <span><%= option.label %>: <%= picks.size %></span>
-            <% if nicknames.any? %><small>(<%= nicknames.join(", ") %>)</small><% end %>
+            <span><%= hit ? "#{option.label} · Fasit" : option.label %></span>
+            <span><%= picks.size %> av <%= total %></span>
           </div>
           <meter aria-label="<%= option.label %>" min="0" max="<%= [total, 1].max %>" value="<%= picks.size %>"></meter>
+          <% if nicknames.any? %><small><%= nicknames.join(", ") %></small><% end %>
         </li>
       <% end %>
     </ul>
@@ -58,27 +61,27 @@
 <% if @locked %>
   <% if !@question.cancelled? && !@question.resolved? && @question.author_id == Current.user.id %>
     <%= form_with scope: :result, url: question_result_path(@question), class: "fields keys" do |form| %>
-      <%= render "answer_options", form: form, legend: "Velg fasit" %>
+      <%= render "answer_options", form: form, legend: "Velg fasit", line_prefix: "Fasit: " %>
       <%= form.submit "Publiser fasit" %>
     <% end %>
   <% end %>
 <% elsif !@question.cancelled? %>
   <%= form_with model: @pick || Pick.new, url: question_pick_path(@question), method: :patch, class: "fields keys" do |form| %>
     <%= form.hidden_field :question_revision, value: @question.revision %>
-    <%= render "answer_options", form: form, legend: "Ditt svar" %>
-    <%= form.submit @pick ? "Endre spådom" : "Ring inn spådommen" %>
+    <%= render "answer_options", form: form, legend: "Din spådom", hide_legend: true %>
+    <%= form.submit @pick ? "Endre spådommen" : "Avgi spådom" %>
   <% end %>
 <% end %>
 
 <% if Current.user.host? %>
   <% if @question.editable?(has_picks: @has_picks) %>
     <div class="actions">
-      <%= link_to "Endre", edit_question_path(@question), class: "key" %>
-      <%= link_to "Slett", confirm_deletion_question_path(@question), class: "key danger" %>
+      <%= link_to "Endre spørsmål", edit_question_path(@question), class: "key" %>
+      <%= link_to "Slett spørsmål …", confirm_deletion_question_path(@question), class: "key danger" %>
     </div>
   <% elsif @question.cancellable?(has_picks: @has_picks) %>
     <div class="actions">
-      <%= link_to "Avlys", new_question_cancellation_path(@question), class: "key danger" %>
+      <%= link_to "Avlys spørsmål …", new_question_cancellation_path(@question), class: "key danger" %>
     </div>
   <% end %>
 <% end %>

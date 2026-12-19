@@ -1,4 +1,10 @@
 class PicksController < ApplicationController
+  RECEIPT_REPLIES = [
+    "Skjebnen leser beskjeden etter lunsj.",
+    "Arkivert under «Det var det jeg sa».",
+    "Kopi er sendt til avdeling for fornemmelser."
+  ].freeze
+
   def update
     question = Question.find(params[:question_id])
     pick_params = params.expect(pick: %i[answer_option_id question_revision])
@@ -15,7 +21,8 @@ class PicksController < ApplicationController
     end
 
     if pick.errors.empty?
-      redirect_to question, notice: "Spådommen er journalført. Du kan ombestemme deg før fristen.", status: :see_other
+      flash[:chime] = "saved"
+      redirect_to question, notice: "Du spådde: #{pick.answer_option.label}. #{RECEIPT_REPLIES.sample}", status: :see_other
     else
       redirect_to question, alert: pick.errors.full_messages.to_sentence, status: :see_other
     end

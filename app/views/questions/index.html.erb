@@ -1,30 +1,30 @@
 <div class="glass">
-  <%= render "layouts/signal", label: "Spåsentralen" %>
-  <h1>Hva vil du spå om?</h1>
+  <%= render "layouts/signal", label: Current.user.host? ? "Ansatt · På vakt" : "Spåsentralen" %>
+  <h1>Hallo, <%= Current.user.nickname %>!</h1>
   <% if @questions.empty? %>
-    <p class="sub">Stille på linja. Ingen har bedt om et glimt av fremtiden ennå.</p>
+    <p class="sub">Ingen spørsmål ennå. Det er uvanlig stille på den andre siden.</p>
+  <% else %>
+    <p class="sub">Hvilken fremtid vil du settes over til?</p>
   <% end %>
 </div>
 
 <div class="keys">
-  <%= link_to "Legg ut et spørsmål", new_question_path, class: "key dark primary" %>
-
   <% if @questions.any? %>
     <ul class="questions">
       <% @questions.each_with_index do |question, index| %>
         <li>
-          <%= link_to question, class: "key" do %>
+          <%= link_to question, class: "key", data: (index < 9 ? { digit: index + 1 } : nil) do %>
             <b aria-hidden="true"><%= index + 1 %></b>
             <div>
               <%= question.title %>
               <% if question.cancelled? %>
-                <span class="cancelled">Avlyst</span>
+                <span class="cancelled">Brutt forbindelse · Avlyst</span>
               <% elsif question.resolved? %>
-                <span class="resolved">Fasiten er klar</span>
+                <span class="resolved">Fasiten har ringt</span>
               <% elsif question.locked? %>
-                <span class="locked">Venter på fasit</span>
+                <span class="locked">Skjebnen tenker · Låst</span>
               <% else %>
-                <span>Åpent for svar</span>
+                <span>Åpen linje · <%= oslo_time_tag question.locks_at %></span>
               <% end %>
             </div>
           <% end %>
@@ -32,4 +32,6 @@
       <% end %>
     </ul>
   <% end %>
+
+  <%= link_to "Etterlys et syn · Nytt spørsmål", new_question_path, class: "key dark primary" %>
 </div>

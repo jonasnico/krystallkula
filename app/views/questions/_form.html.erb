@@ -29,12 +29,12 @@
   </fieldset>
 
   <div class="field">
-    <%= form.label :locks_at, "Frist (norsk tid)" %>
+    <%= form.label :locks_at, "Frist i norsk tid" %>
     <%= form.datetime_local_field :locks_at, required: true %>
   </div>
 
   <div class="field">
-    <%= form.label :source_url, "Lenke til kilden som avgjør fasiten (https://)" %>
+    <%= form.label :source_url, "Kilde til fasit (https://)" %>
     <%= form.url_field :source_url, required: true %>
   </div>
 

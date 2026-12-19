@@ -31,7 +31,7 @@ class PortalSystemTest < ApplicationSystemTestCase
 
     page.current_window.resize_to(320, 800)
     visit invitation_path(token: invitation.token)
-    fill_in "Kallenavn", with: "Spå" + "a" * 29
+    fill_in "Spånavn", with: "Spå" + "a" * 29
     assert_fits_viewport
     click_button "Sett meg over"
     assert_current_path spaatelefonen_path
@@ -39,8 +39,8 @@ class PortalSystemTest < ApplicationSystemTestCase
     click_link question.title
     choose "Ja"
     assert_fits_viewport
-    click_button "Ring inn spådommen"
-    assert_selector "[role=status]", text: "Spådommen er journalført"
+    click_button "Avgi spådom"
+    assert_selector "[role=status]", text: "Du spådde: Ja."
     assert_checked_field "Ja"
     assert_fits_viewport
 

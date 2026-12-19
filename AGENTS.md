@@ -26,10 +26,11 @@ to a saved prediction in under 20 seconds, without a detour through the portal.
 
 ## Delivery
 
-Run the relevant tests, e.g. `mise exec -- bin/rails test test/integration/question_flow_test.rb`,
-and `mise exec -- bin/rubocop` for Ruby changes. For UI work, run
-`mise exec -- bin/rails test:system` (Chrome) and check the changed screen
-at 320, 928 and 1280 px using the checklist in DESIGN.md.
+Run `mise exec -- bin/ci` before finishing (covers tests, system tests in Chrome,
+RuboCop, Brakeman, bundler-audit, and importmap audit), or targeted runs such as
+`mise exec -- bin/rails test test/integration/question_flow_test.rb` while iterating.
+For UI work, also check the changed screen at 320, 928 and 1280 px using the
+checklist in DESIGN.md.
 
 Default to one independent PR per task from updated `main`. Independent PRs
 can run in parallel. Stack only when one change requires another unmerged PR.

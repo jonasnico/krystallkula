@@ -9,7 +9,7 @@ class InvitationFlowTest < ActionDispatch::IntegrationTest
   test "friends can use the same link to get separate passwordless profiles and stay signed in" do
     get invitation_path(token: @invitation.token)
     assert_response :success
-    assert_select "label", text: "Kallenavn"
+    assert_select "label", text: "Spånavn"
     assert_select "input[type=password]", count: 0
     assert_nil cookies[:session_id]
 
