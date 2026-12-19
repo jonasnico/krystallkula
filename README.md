@@ -10,13 +10,9 @@ mise install
 mise exec -- bin/setup
 ```
 
-Åpne [localhost:3000](http://localhost:3000). Opprett en vert i en ny terminal
-med `mise exec -- bin/rails console`:
-
-```ruby
-require "io/console"
-User.create!(email_address: "deg@example.com", password: STDIN.getpass("Passord: "))
-```
+Åpne [localhost:3000](http://localhost:3000) og logg inn som `v@t.test`
+med `vert`. Testverten opprettes bare lokalt. Har du allerede en
+lokal database, kjør `mise exec -- bin/rails db:seed` én gang.
 
 Logg inn som vert og åpne **Invitasjoner** for å lage en gruppelenke.
 Lenker fra `localhost` virker bare på din egen maskin.
@@ -44,8 +40,14 @@ deploy fra repoet: `fly deploy --remote-only --ha=false`. Sjekk
 ### Vert og pilotspørsmål
 
 Åpne appen for å vekke maskinen, og koble til med `fly ssh console --user rails`.
-Fra `/rails` kan du opprette en vert i `bin/rails console` som vist over, og
-deretter kjøre `bin/rails 'pilot:seed[deg@example.com]'` med vertens adresse.
+Fra `/rails` kan du opprette en vert i `bin/rails console`:
+
+```ruby
+require "io/console"
+User.create!(email_address: "deg@example.com", password: STDIN.getpass("Passord: ")); nil
+```
+
+Gå ut av konsollen og kjør `bin/rails 'pilot:seed[deg@example.com]'` med vertens adresse.
 Importen hopper over spørsmål som finnes fra før eller har passert fristen.
 
 **Fasitkilder:** SeKlima: Snødybde på Oslo–Blindern (`SN18700`) kl. 07.00 norsk

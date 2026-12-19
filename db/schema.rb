@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_19_034311) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_063449) do
   create_table "answer_options", force: :cascade do |t|
     t.integer "question_id", null: false
     t.string "label", null: false
@@ -46,6 +46,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_034311) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "result_option_id"
+    t.datetime "cancelled_at"
+    t.string "cancellation_reason"
+    t.integer "revision", default: 0, null: false
     t.index ["author_id"], name: "index_questions_on_author_id"
     t.index ["result_option_id"], name: "index_questions_on_result_option_id"
   end

@@ -7,7 +7,8 @@
       <li>
         <%= link_to question.title, question %>
         <span>
-          <% if question.resolved? %>Fasiten er klar
+          <% if question.cancelled? %>Avlyst
+          <% elsif question.resolved? %>Fasiten er klar
           <% elsif question.locked? %>Venter på fasit
           <% else %>Åpent for svar
           <% end %>

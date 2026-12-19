@@ -7,6 +7,10 @@ class ApplicationController < ActionController::Base
   stale_when_importmap_changes
 
   private
+    def require_host
+      head :forbidden unless Current.user.host?
+    end
+
     def protect_invitation_link
       no_store
       response.set_header("Referrer-Policy", "no-referrer")

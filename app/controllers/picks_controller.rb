@@ -1,11 +1,16 @@
 class PicksController < ApplicationController
   def update
     question = Question.find(params[:question_id])
-    option = question.answer_options.find(params.expect(pick: [ :answer_option_id ]).expect(:answer_option_id))
-
+    pick_params = params.expect(pick: %i[answer_option_id question_revision])
     pick = question.with_lock do
       question.picks.find_or_initialize_by(user: Current.user).tap do |record|
-        record.update(answer_option: option)
+        if (reason = question.answer_unavailable_reason)
+          record.errors.add(:base, reason)
+        elsif pick_params[:question_revision] != question.revision.to_s
+          record.errors.add(:base, "Spørsmålet er endret. Les det på nytt før du svarer.")
+        else
+          record.update(answer_option: question.answer_options.find(pick_params.expect(:answer_option_id)))
+        end
       end
     end
 

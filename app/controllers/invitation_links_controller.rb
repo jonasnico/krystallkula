@@ -22,9 +22,4 @@ class InvitationLinksController < ApplicationController
     Invitation.find(params[:id]).update!(revoked_at: Time.current)
     redirect_to invitation_links_path, notice: "Lenka er stengt.", status: :see_other
   end
-
-  private
-    def require_host
-      head :forbidden unless Current.user.host?
-    end
 end

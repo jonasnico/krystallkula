@@ -28,7 +28,7 @@ input, button {
   font: inherit;
 }
 
-button, input:not([type="radio"]) {
+button, input:not([type="radio"], [type="checkbox"]) {
   box-sizing: border-box;
   min-block-size: 3rem;
   padding-inline: 0.75rem;

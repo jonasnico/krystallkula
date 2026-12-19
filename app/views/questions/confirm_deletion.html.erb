@@ -1,0 +1,4 @@
+<h1>Slett spørsmål</h1>
+<p>Vil du slette «<%= @question.title %>» permanent?</p>
+<p><%= link_to "Behold spørsmålet", @question %></p>
+<%= button_to "Slett spørsmålet", @question, method: :delete %>

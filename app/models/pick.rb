@@ -8,7 +8,8 @@ class Pick < ApplicationRecord
 
   private
     def question_is_open
-      errors.add(:base, "Fristen har gått ut.") if question&.locked?
+      reason = question&.answer_unavailable_reason
+      errors.add(:base, reason) if reason
     end
 
     def answer_option_matches_question

@@ -1,0 +1,16 @@
+<p><%= link_to "Tilbake til spørsmålet", @question %></p>
+<h1>Avlys spørsmål</h1>
+<p>«<%= @question.title %>» stenges for nye svar. Svar som allerede er sendt inn, beholdes.</p>
+
+<%= form_with model: @question, url: cancel_question_path(@question), method: :patch, class: "fields" do |form| %>
+  <div class="field">
+    <%= form.label :cancellation_reason, "Begrunnelse (påkrevd)" %>
+    <%= form.text_field :cancellation_reason, required: true, maxlength: Question::CANCELLATION_REASON_LIMIT,
+          autofocus: @question.errors.any?, aria: { invalid: (@question.errors.any? || nil), describedby: "cancellation-reason-help" } %>
+    <small id="cancellation-reason-help">Begrunnelsen vises til alle i gjengen. Maks <%= Question::CANCELLATION_REASON_LIMIT %> tegn.</small>
+    <% if @question.errors.any? %>
+      <p role="alert"><%= @question.errors.map(&:message).to_sentence %></p>
+    <% end %>
+  </div>
+  <%= form.submit "Avlys spørsmålet" %>
+<% end %>

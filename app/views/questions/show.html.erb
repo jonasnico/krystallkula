@@ -3,16 +3,30 @@
 <p>Frist: <%= time_tag @question.locks_at, format: "%d.%m.%Y kl. %H:%M" %> norsk tid</p>
 <p><%= link_to "Se kilden", @question.source_url %></p>
 
-<% if @locked %>
+<% if @question.cancelled? %>
+  <p><strong>Avlyst:</strong> <%= @question.cancellation_reason %></p>
+<% elsif @locked %>
   <% if @question.resolved? %>
     <p><strong>Fasit:</strong> <%= @question.result_option.label %></p>
   <% else %>
     <p>Svarene er låst. Vi venter på fasiten.</p>
   <% end %>
+<% end %>
 
-  <% if @pick %>
-    <p>Ditt svar: <strong><%= @pick.answer_option.label %></strong></p>
+<% if Current.user.host? %>
+  <% if @question.editable? %>
+    <p><%= link_to "Endre", edit_question_path(@question) %> ·
+      <%= link_to "Slett", confirm_deletion_question_path(@question) %></p>
+  <% elsif @question.cancellable? %>
+    <p><%= link_to "Avlys", confirm_cancellation_question_path(@question) %></p>
   <% end %>
+<% end %>
+
+<% if @pick && (@locked || @question.cancelled?) %>
+  <p>Ditt svar: <strong><%= @pick.answer_option.label %></strong></p>
+<% end %>
+
+<% if @locked %>
   <h2>Slik svarte gjengen</h2>
   <ul id="pick-tallies">
     <% @question.answer_options.each do |option| %>
@@ -25,15 +39,16 @@
     <% end %>
   </ul>
 
-  <% if !@question.resolved? && @question.author_id == Current.user.id %>
+  <% if !@question.cancelled? && !@question.resolved? && @question.author_id == Current.user.id %>
     <%= form_with scope: :result, url: question_result_path(@question), class: "fields" do |form| %>
       <%= render "answer_options", form: form, legend: "Velg fasit" %>
       <%= form.submit "Publiser fasit" %>
     <% end %>
   <% end %>
-<% else %>
+<% elsif !@question.cancelled? %>
   <p>Andres svar vises etter fristen.</p>
   <%= form_with model: @pick || Pick.new, url: question_pick_path(@question), method: :patch, class: "fields" do |form| %>
+    <%= form.hidden_field :question_revision, value: @question.revision %>
     <%= render "answer_options", form: form, legend: "Ditt svar" %>
     <%= form.submit "Lagre svar" %>
   <% end %>
