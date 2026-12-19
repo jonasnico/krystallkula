@@ -10,7 +10,7 @@
     <%= label_tag dom_id(invitation), label %>
     <%= text_field_tag dom_id(invitation), invitation_url(token: invitation.token), readonly: true, autocomplete: "off" %>
     <button type="button" data-copy="<%= dom_id(invitation) %>" hidden>Kopier lenka</button>
-    <small>Utløper <%= time_tag invitation.expires_at, format: "%d.%m.%Y kl. %H:%M" %>.</small>
+    <small>Utløper <%= oslo_time_tag invitation.expires_at %>.</small>
     <%= button_to (invitation.user ? "Steng lenka til #{invitation.user.nickname}" : "Steng gruppelenka"),
           invitation_link_path(invitation), method: :delete %>
   </section>

@@ -6,12 +6,9 @@ Rails.application.routes.draw do
   resource :invitation, only: %i[show create], path: "bli-med"
   resources :invitation_links, only: %i[index create destroy], path: "invitasjoner"
   resources :questions, only: %i[show new create edit update destroy] do
-    member do
-      get :confirm_deletion
-      get :confirm_cancellation
-      patch :cancel
-    end
+    get :confirm_deletion, on: :member
 
+    resource :cancellation, only: %i[new create], module: :questions
     resource :pick, only: :update
     resource :result, only: :create
   end

@@ -52,9 +52,12 @@ Rails.application.configure do
   # Only use :id for inspections in production.
   config.active_record.attributes_for_inspect = [ :id ]
 
-  if (app_name = ENV["FLY_APP_NAME"]).present?
-    config.hosts << "#{app_name}.fly.dev"
-    config.hosts << ENV["APP_HOST"] if ENV["APP_HOST"].present?
+  allowed_hosts = [
+    ("#{ENV["FLY_APP_NAME"]}.fly.dev" if ENV["FLY_APP_NAME"].present?),
+    ENV["APP_HOST"].presence
+  ].compact
+  if allowed_hosts.any?
+    config.hosts.concat(allowed_hosts)
     config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
   end
 end

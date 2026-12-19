@@ -14,10 +14,7 @@ class InvitationsController < ApplicationController
       if !@invitation.active?
         render :unavailable, status: :not_found
       elsif @invitation.user
-        player = @invitation.user
-        @invitation.update!(used_at: Time.current)
-        player.sessions.delete_all
-        sign_in_player(player)
+        sign_in_player(@invitation.redeem_existing_user!)
       else
         @player = User.new(params.expect(user: [ :nickname ]))
 

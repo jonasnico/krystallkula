@@ -9,11 +9,7 @@ class InvitationLinksController < ApplicationController
 
   def create
     player = User.players.find(params.expect(:user_id)) if params.key?(:user_id)
-
-    Invitation.transaction do
-      Invitation.active.where(user: player).update_all(revoked_at: Time.current)
-      Invitation.create!(user: player, expires_at: player ? 30.minutes.from_now : 1.week.from_now)
-    end
+    Invitation.issue!(user: player)
 
     redirect_to invitation_links_path, notice: "Lenka er klar til å deles.", status: :see_other
   end

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="nb">
+  <%= render "layouts/head", default_title: "Krystallkula", stylesheet: "portal" %>
+
+  <body>
+    <header>
+      <svg class="valley" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="1440" height="900" fill="#a4cfc2"/>
+        <path fill="#ffedbf" d="M0 165h324q-9-22-66-22-46-61-111-20-42-25-81 12H0ZM1440 100h-360q30-14 75-13 55-57 133-20 57-30 98 12h54Z"/>
+        <path fill="#77a99b" d="M0 470Q170 269 382 475T850 455T1440 375V900H0Z"/>
+        <path fill="#56867c" d="M0 480Q240 590 444 462T926 538T1440 468V900H0Z"/>
+        <path fill="#2f6959" d="M0 588Q172 497 344 640T843 639T1440 555V900H0Z"/>
+        <path fill="#19483f" d="M0 659Q210 569 520 740T1440 611V900H0Z"/>
+        <path fill="#b9bb77" d="M0 775Q544 723 1440 782V900H0Z"/>
+        <path fill="#d7bf8a" d="M400 780h115L705 900H230Z"/>
+      </svg>
+      <h1>Krystallkula</h1>
+      <p>Et offentlig tjenestetilbud for uavklarte fremtidsforhold</p>
+      <%= render "layouts/account" %>
+    </header>
+    <main>
+      <%= tag.div(flash[:alert], role: "alert") if flash[:alert] %>
+      <%= tag.div(flash[:notice], role: "status") if flash[:notice] %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

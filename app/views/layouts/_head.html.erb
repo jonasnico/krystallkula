@@ -1,0 +1,17 @@
+  <head>
+    <title><%= content_for(:title) || default_title %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="application-name" content="Krystallkula">
+    <meta name="theme-color" content="#103d34">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%= favicon_link_tag "icon.png", type: "image/png" %>
+    <%= favicon_link_tag "icon.svg", type: "image/svg+xml" %>
+    <%= favicon_link_tag "icon.png", rel: "apple-touch-icon", type: "image/png" %>
+
+    <%= stylesheet_link_tag stylesheet, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>

@@ -22,6 +22,17 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_nil cookies[:session_id]
   end
 
+  test "create rotates session while preserving return_to" do
+    get spaatelefonen_path
+    assert_redirected_to new_session_path
+    session_id_before = request.session.id.to_s
+
+    post session_path, params: { email_address: @user.email_address, password: "password" }
+
+    assert_redirected_to spaatelefonen_url
+    assert_not_equal session_id_before, request.session.id.to_s
+  end
+
   test "destroy" do
     sign_in_as(User.take)
 

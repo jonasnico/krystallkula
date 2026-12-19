@@ -1,0 +1,11 @@
+<% if authenticated? %>
+  <div class="account">
+    <% if Current.user.host? %>
+      <%= link_to "Invitasjoner", invitation_links_path %>
+    <% else %>
+      <span><%= Current.user.nickname %></span>
+    <% end %>
+    <%= button_to "Logg ut", session_path, method: :delete,
+          form: { data: { turbo_confirm: ("Du trenger en ny lenke fra en ansatt for å logge inn igjen. Logge ut?" unless Current.user.host?) } } %>
+  </div>
+<% end %>

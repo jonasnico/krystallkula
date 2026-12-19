@@ -223,7 +223,7 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
     assert_no_difference("Question.count") { delete question_path(@question) }
     assert_redirected_to question_path(@question)
 
-    get confirm_cancellation_question_path(@question)
+    get new_question_cancellation_path(@question)
     assert_response :success
     cancel_question("   ")
     assert_response :unprocessable_content
@@ -259,7 +259,7 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
     sign_in_as(@author)
     travel_to @locks_at do
       get question_path(@question)
-      assert_select "a[href='#{confirm_cancellation_question_path(@question)}']", text: "Avlys"
+      assert_select "a[href='#{new_question_cancellation_path(@question)}']", text: "Avlys"
       assert_select "a[href='#{confirm_deletion_question_path(@question)}']", count: 0
 
       patch question_path(@question), params: { question: { locks_at: 1.day.from_now } }
@@ -277,6 +277,6 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
     end
 
     def cancel_question(reason)
-      patch cancel_question_path(@question), params: { question: { cancellation_reason: reason } }
+      post question_cancellation_path(@question), params: { question: { cancellation_reason: reason } }
     end
 end

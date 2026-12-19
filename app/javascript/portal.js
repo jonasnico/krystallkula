@@ -27,7 +27,7 @@ document.addEventListener("turbo:load", () => {
   for (const button of document.querySelectorAll("button[data-office]")) {
     const office = button.dataset.office;
     button.setAttribute("aria-pressed","false");
-    button.addEventListener("click",()=>{
+    button.onclick = () => {
       for (const item of document.querySelectorAll("button[data-office]")) {
         const selected = item.dataset.office === office;
         item.classList.toggle("lit",selected);
@@ -36,7 +36,7 @@ document.addEventListener("turbo:load", () => {
       travel(Number(office[0]));
       house.classList.toggle("shut",office==="102" && !house.classList.contains("shut"));
       announce(`Kontor ${office} · Under utredning`,messages[office]);
-    });
+    };
   }
   document.querySelector("#lift").onclick = ()=>{
     travel(floor%3+1);

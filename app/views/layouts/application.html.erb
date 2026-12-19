@@ -1,67 +1,32 @@
 <!DOCTYPE html>
 <html lang="nb">
-  <head>
-    <% portal = controller_name == "portal" %>
-    <title><%= content_for(:title) || (portal ? "Krystallkula" : "Spåtelefonen · Krystallkula") %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="application-name" content="Krystallkula">
-    <meta name="theme-color" content="#103d34">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
-
-    <%= yield :head %>
-
-    <%= favicon_link_tag "icon.png", type: "image/png" %>
-    <%= favicon_link_tag "icon.svg", type: "image/svg+xml" %>
-    <%= favicon_link_tag "icon.png", rel: "apple-touch-icon", type: "image/png" %>
-
-    <%= stylesheet_link_tag portal ? "portal" : "application", "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
-  </head>
+  <%= render "layouts/head", default_title: "Spåtelefonen · Krystallkula", stylesheet: "application" %>
 
   <body>
     <header>
-      <% if content_for?(:masthead) %>
-        <%= yield :masthead %>
-      <% else %>
-        <%= render "layouts/poster" %>
-        <div class="wordmark">Spådomsetaten</div>
-        <%= link_to root_path, class: "portal-link" do %>
-          <%= image_tag "icon.svg", alt: "", size: "28x28" %>
-          Til Krystallkula
-        <% end %>
+      <%= render "layouts/poster" %>
+      <div class="wordmark">Spådomsetaten</div>
+      <%= link_to root_path, class: "portal-link" do %>
+        <%= image_tag "icon.svg", alt: "", size: "28x28" %>
+        Til Krystallkula
       <% end %>
-      <% if authenticated? %>
-        <div class="account">
-          <% if Current.user.host? %>
-            <%= link_to "Invitasjoner", invitation_links_path %>
-          <% else %>
-            <span><%= Current.user.nickname %></span>
-          <% end %>
-          <%= button_to "Logg ut", session_path, method: :delete,
-                form: { data: { turbo_confirm: ("Du trenger en ny lenke fra en ansatt for å logge inn igjen. Logge ut?" unless Current.user.host?) } } %>
-        </div>
-      <% end %>
+      <%= render "layouts/account" %>
     </header>
     <main>
-      <% unless portal %>
-        <%= render "layouts/receiver" %>
-        <div class="hardware">
-          <strong>Spåtelefonen</strong>
-          <span class="speaker"></span>
-          <button type="button" id="sound" hidden aria-pressed="false">Lyd av</button>
-        </div>
-        <div id="oracle" role="status"></div>
-      <% end %>
+      <%= render "layouts/receiver" %>
+      <div class="hardware">
+        <strong>Spåtelefonen</strong>
+        <span class="speaker"></span>
+        <button type="button" id="sound" hidden aria-pressed="false">Lyd av</button>
+      </div>
+      <div id="oracle" role="status"></div>
       <%= tag.div(flash[:alert], role: "alert") if flash[:alert] %>
       <%= tag.div(flash[:notice], role: "status") if flash[:notice] %>
       <%= yield %>
-      <% unless portal %>
-        <nav class="controls" aria-label="Sentralbord">
-          <button type="button" id="zero" hidden>⓪ Orakelet</button>
-          <%= link_to "Sentralen", spaatelefonen_path if authenticated? && !current_page?(spaatelefonen_path) %>
-        </nav>
-      <% end %>
+      <nav class="controls" aria-label="Sentralbord">
+        <button type="button" id="zero" hidden>⓪ Orakelet</button>
+        <%= link_to "Sentralen", spaatelefonen_path if authenticated? && !current_page?(spaatelefonen_path) %>
+      </nav>
     </main>
   </body>
 </html>

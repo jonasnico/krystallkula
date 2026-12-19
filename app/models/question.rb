@@ -4,7 +4,7 @@ class Question < ApplicationRecord
   belongs_to :author, class_name: "User"
   belongs_to :result_option, class_name: "AnswerOption", optional: true
   has_many :answer_options, -> { order(:id) }, inverse_of: :question, dependent: :destroy
-  has_many :picks
+  has_many :picks, dependent: :restrict_with_exception
 
   accepts_nested_attributes_for :answer_options, reject_if: :all_blank, allow_destroy: true
 
@@ -38,12 +38,17 @@ class Question < ApplicationRecord
     "Fristen har gått ut." if locked?
   end
 
-  def editable?
-    !cancelled? && !resolved? && !locked? && !picks.exists?
+  def editable?(has_picks: nil)
+    return false if cancelled? || resolved? || locked?
+
+    has_picks.nil? ? !picks.exists? : !has_picks
   end
 
-  def cancellable?
-    !cancelled? && !resolved? && (locked? || picks.exists?)
+  def cancellable?(has_picks: nil)
+    return false if cancelled? || resolved?
+    return true if locked?
+
+    has_picks.nil? ? picks.exists? : has_picks
   end
 
   private

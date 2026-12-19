@@ -1,17 +1,17 @@
 class QuestionsController < ApplicationController
-  before_action :require_host, :set_question, only: %i[edit update confirm_deletion destroy confirm_cancellation cancel]
+  before_action :require_host, :set_question, only: %i[edit update confirm_deletion destroy]
   before_action :require_editable_question, only: %i[edit confirm_deletion]
-  before_action :require_cancellable_question, only: :confirm_cancellation
 
   def index
     @questions = Question.order(created_at: :desc)
   end
 
   def show
-    @question = Question.find(params[:id])
-    @pick = @question.picks.find_by(user: Current.user)
+    @question = Question.includes(:answer_options, :result_option).find(params[:id])
+    @pick = @question.picks.includes(:answer_option).find_by(user: Current.user)
     @locked = @question.locked?
     @picks_by_option = @question.picks.includes(:user).group_by(&:answer_option_id) if @locked
+    @has_picks = @pick.present? || @question.picks.exists? if Current.user.host? && !@question.cancelled? && !@question.resolved? && !@locked
   end
 
   def new
@@ -63,24 +63,6 @@ class QuestionsController < ApplicationController
     end
   end
 
-  def confirm_cancellation
-  end
-
-  def cancel
-    saved = @question.with_lock do
-      return redirect_uncancellable_question unless @question.cancellable?
-
-      reason = params.expect(question: [ :cancellation_reason ])[:cancellation_reason]
-      @question.update(cancelled_at: Time.current, cancellation_reason: reason)
-    end
-
-    if saved
-      redirect_to @question, notice: "Spørsmålet er avlyst.", status: :see_other
-    else
-      render :confirm_cancellation, status: :unprocessable_content
-    end
-  end
-
   private
     def set_question
       @question = Question.find(params[:id])
@@ -90,16 +72,8 @@ class QuestionsController < ApplicationController
       redirect_uneditable_question unless @question.editable?
     end
 
-    def require_cancellable_question
-      redirect_uncancellable_question unless @question.cancellable?
-    end
-
     def redirect_uneditable_question
       redirect_to @question, alert: "Spørsmålet kan bare endres eller slettes før fristen og før noen har svart.", status: :see_other
-    end
-
-    def redirect_uncancellable_question
-      redirect_to @question, alert: "Spørsmålet kan ikke avlyses.", status: :see_other
     end
 
     def question_params(editing: false)

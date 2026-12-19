@@ -1,5 +1,5 @@
 <h1><%= @question.title %></h1>
-<p>Frist: <%= time_tag @question.locks_at, format: "%d.%m.%Y kl. %H:%M" %> norsk tid</p>
+<p>Frist: <%= oslo_time_tag @question.locks_at %> norsk tid</p>
 <p><%= link_to "Se kilden", @question.source_url %></p>
 
 <% if @question.cancelled? %>
@@ -18,11 +18,11 @@
 <% end %>
 
 <% if Current.user.host? %>
-  <% if @question.editable? %>
+  <% if @question.editable?(has_picks: @has_picks) %>
     <p><%= link_to "Endre", edit_question_path(@question) %> ·
       <%= link_to "Slett", confirm_deletion_question_path(@question) %></p>
-  <% elsif @question.cancellable? %>
-    <p><%= link_to "Avlys", confirm_cancellation_question_path(@question) %></p>
+  <% elsif @question.cancellable?(has_picks: @has_picks) %>
+    <p><%= link_to "Avlys", new_question_cancellation_path(@question) %></p>
   <% end %>
 <% end %>
 
