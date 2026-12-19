@@ -1,0 +1,44 @@
+<svg class="poster" viewBox="0 0 440 325" aria-hidden="true">
+  <defs>
+    <path id="spark" d="M0-23Q2-3 17 0Q2 3 0 23Q-2 3-17 0Q-2-3 0-23" fill="currentColor"/>
+    <g id="rays" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+      <path d="M220 5v24m0 252v24M70 155h24m252 0h24"/>
+      <path d="M220 13v16m0 252v16M78 155h16m252 0h16" transform="rotate(7.5 220 155)"/>
+      <path d="M220 5v24m0 252v24M70 155h24m252 0h24" transform="rotate(15 220 155)"/>
+      <path d="M220 13v16m0 252v16M78 155h16m252 0h16" transform="rotate(22.5 220 155)"/>
+    </g>
+    <clipPath id="orb"><circle cx="220" cy="155" r="111"/></clipPath>
+    <g id="hand" stroke="#103d34" stroke-width="3" stroke-linejoin="round">
+      <path fill="#ffbd69" d="M17 270Q45 242 49 219L45 151Q46 141 53 148L66 191 71 126Q75 116 81 127L86 184 100 140Q106 132 109 143L103 205 126 229Q132 231 124 218L115 194Q114 180 125 186L160 223Q167 230 181 236L211 251Q213 265 189 266L146 265 105 290 74 322Z"/>
+      <path fill="none" d="M66 191l7 33m13-40 4 26m13-5q-7 39 29 45m-67-3q12-5 20-19m-46 24 53 52"/>
+      <path fill="#f77732" d="M15 268l26-22 61 53-24 25Z"/>
+      <path fill="none" d="M24 262l62 54"/>
+      <path fill="#fff0c6" d="M126 202q-11-12-5-13l13 11Z"/>
+      <ellipse cx="79" cy="218" rx="13" ry="7" fill="#fff0c6"/>
+      <circle cx="79" cy="218" r="4" fill="#103d34"/>
+    </g>
+  </defs>
+  <g color="#ffca64">
+    <use href="#rays"/><use href="#rays" transform="rotate(30 220 155)"/><use href="#rays" transform="rotate(60 220 155)"/>
+    <use href="#spark" x="57" y="74"/><use href="#spark" x="388" y="111"/>
+    <use href="#spark" transform="translate(350 34) scale(.65)"/><use href="#spark" transform="translate(100 27) scale(.55)"/>
+  </g>
+  <circle cx="220" cy="155" r="117" fill="#fff0c6"/>
+  <g clip-path="url(#orb)">
+    <circle cx="220" cy="155" r="111" fill="#f77b39"/>
+    <path fill="#ffca64" d="M78 98Q130 156 216 90T345 77L340 0H80Z"/>
+    <path fill="#ffc066" d="M90 167Q150 115 235 196T350 164V290H90Z"/>
+    <path fill="none" stroke="#103d34" stroke-width="4" d="M90 92Q130 131 211 79T341 68M82 83Q135 117 210 67T342 56M88 184Q141 149 213 212T349 177M89 196Q140 161 213 224T353 188"/>
+    <path d="M138 154Q219 63 302 154Q219 237 138 154Z" stroke="#103d34" stroke-width="6" fill="#fff0c6"/>
+    <g fill="none" stroke="#103d34" stroke-width="5" stroke-linecap="round">
+      <path d="M220 107V90M188 114l-8-15m-17 29-12-12m101-2 8-15m17 29 12-12"/>
+    </g>
+    <g class="pupil iris">
+      <circle cx="220" cy="152" r="38" fill="#103d34"/>
+      <circle cx="220" cy="152" r="27" stroke="#ffca64" stroke-width="2" fill="none"/>
+      <use href="#spark" x="220" y="152"/>
+      <circle cx="238" cy="136" r="5" fill="#fff0c6"/>
+    </g>
+  </g>
+  <use href="#hand"/><use href="#hand" transform="translate(440 0) scale(-1 1)"/>
+</svg>

@@ -1,4 +1,3 @@
-<p><%= link_to "Alle spørsmål", spaatelefonen_path %></p>
 <h1><%= @question.title %></h1>
 <p>Frist: <%= time_tag @question.locks_at, format: "%d.%m.%Y kl. %H:%M" %> norsk tid</p>
 <p><%= link_to "Se kilden", @question.source_url %></p>
@@ -7,7 +6,12 @@
   <p><strong>Avlyst:</strong> <%= @question.cancellation_reason %></p>
 <% elsif @locked %>
   <% if @question.resolved? %>
-    <p><strong>Fasit:</strong> <%= @question.result_option.label %></p>
+    <p class="verdict"><strong>Fasit:</strong> <%= @question.result_option.label %></p>
+    <% if @pick %>
+      <p><%= @pick.answer_option_id == @question.result_option_id ? "Du så det komme! Full klaff." : "Du bommet. Kula skylder på dårlig dekning." %></p>
+    <% else %>
+      <p>Du spådde ikke denne gangen.</p>
+    <% end %>
   <% else %>
     <p>Svarene er låst. Vi venter på fasiten.</p>
   <% end %>
@@ -28,13 +32,15 @@
 
 <% if @locked %>
   <h2>Slik svarte gjengen</h2>
+  <% total = @picks_by_option.values.sum(&:size) %>
   <ul id="pick-tallies">
     <% @question.answer_options.each do |option| %>
       <% picks = @picks_by_option.fetch(option.id, []) %>
       <% nicknames = picks.filter_map { |pick| pick.user.nickname } %>
-      <li>
+      <li class="<%= "winner" if option.id == @question.result_option_id %>">
         <%= option.label %>: <%= picks.size %>
         <% if nicknames.any? %><span>(<%= nicknames.join(", ") %>)</span><% end %>
+        <meter aria-label="<%= option.label %>" min="0" max="<%= [total, 1].max %>" value="<%= picks.size %>"></meter>
       </li>
     <% end %>
   </ul>
@@ -46,10 +52,10 @@
     <% end %>
   <% end %>
 <% elsif !@question.cancelled? %>
-  <p>Andres svar vises etter fristen.</p>
+  <p>Sentralen har taushetsplikt. Andres svar vises etter fristen.</p>
   <%= form_with model: @pick || Pick.new, url: question_pick_path(@question), method: :patch, class: "fields" do |form| %>
     <%= form.hidden_field :question_revision, value: @question.revision %>
     <%= render "answer_options", form: form, legend: "Ditt svar" %>
-    <%= form.submit "Lagre svar" %>
+    <%= form.submit @pick ? "Endre spådom" : "Ring inn spådommen" %>
   <% end %>
 <% end %>

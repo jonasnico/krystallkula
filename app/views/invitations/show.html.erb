@@ -2,13 +2,14 @@
 
 <% if @invitation.user %>
   <h1>Hei, <%= @invitation.user.nickname %>!</h1>
-  <p>Fortsett med den gamle profilen din. Du beholder alle svarene dine.</p>
+  <p>Vi har funnet linja di igjen. Alle spådommene dine er i behold.</p>
   <%= form_with url: invitation_path do |form| %>
     <%= hidden_field_tag :token, @token %>
     <%= form.submit "Fortsett med profilen min" %>
   <% end %>
 <% else %>
-  <h1>Bli med</h1>
+  <h1>Hvem har jeg på tråden?</h1>
+  <p>Velg et spånavn. Folkeregisteret har ingen makt her.</p>
   <%= form_with model: @player, url: invitation_path, class: "fields" do |form| %>
     <%= hidden_field_tag :token, @token %>
     <div class="field">
@@ -20,6 +21,7 @@
         <p role="alert"><%= @player.errors.map(&:message).to_sentence %></p>
       <% end %>
     </div>
-    <%= form.submit "Bli med" %>
+    <button type="button" id="alias" hidden>La åndene velge navn</button>
+    <%= form.submit "Sett meg over" %>
   <% end %>
 <% end %>

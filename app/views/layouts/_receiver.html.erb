@@ -1,0 +1,27 @@
+<svg class="wire" viewBox="0 0 150 520" aria-hidden="true">
+  <defs>
+    <g id="coil" fill="none" stroke-width="9">
+      <ellipse rx="18" ry="8" stroke="#63280f"/><ellipse rx="18" ry="8" stroke="#e77126" stroke-width="5"/>
+    </g>
+    <g id="turns"><use href="#coil"/><use href="#coil" y="12"/><use href="#coil" y="24"/><use href="#coil" y="36"/><use href="#coil" y="48"/></g>
+  </defs>
+  <path d="M142 0Q80-8 79 70V430Q73 486 147 468" fill="none" stroke="#e77126" stroke-width="10"/>
+  <g transform="translate(79 78)"><use href="#turns"/><use href="#turns" y="60"/><use href="#turns" y="120"/><use href="#turns" y="180"/><use href="#turns" y="240"/><use href="#turns" y="300"/></g>
+</svg>
+<button class="cradle" type="button" aria-label="Løft av røret" disabled>
+<svg class="receiver" viewBox="0 0 500 100" aria-hidden="true">
+  <defs>
+    <linearGradient id="plastic" x2="0" y2="1">
+      <stop stop-color="#ff994f"/><stop offset=".12" stop-color="#ffd593"/><stop offset=".28" stop-color="#ff9448"/>
+      <stop offset=".74" stop-color="#df5111"/><stop offset="1" stop-color="#872508"/>
+    </linearGradient>
+    <g id="ear">
+      <rect x="5" y="53" width="116" height="43" rx="15" fill="url(#plastic)" stroke="#732607" stroke-width="2"/>
+      <path d="M9 75H118M9 81H118M14 87H114" stroke="#8b300f" stroke-width="3"/>
+    </g>
+  </defs>
+  <use href="#ear"/><use href="#ear" x="374"/>
+  <path d="M7 64Q7 15 62 10Q250-6 438 10Q493 15 493 64L377 64Q361 50 326 51H174Q139 50 123 64Z" fill="url(#plastic)" stroke="#8d310e" stroke-width="2"/>
+  <path d="M33 33Q48 17 94 17M465 33Q450 17 408 17" fill="none" stroke="#fff3cc" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+</svg>
+</button>

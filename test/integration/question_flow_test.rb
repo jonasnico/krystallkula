@@ -111,6 +111,8 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
       post question_result_path(@question), params: { result: { answer_option_id: @saturday.id } }
       follow_redirect!
       assert_select "p", text: "Fasit: Lørdag"
+      assert_select "p", text: "Du spådde ikke denne gangen."
+      assert_select ".winner meter[aria-label='Lørdag'][value='0']"
 
       post question_result_path(@question), params: { result: { answer_option_id: @sunday.id } }
       assert_equal @saturday, @question.reload.result_option
@@ -118,6 +120,24 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
       cancel_question("For sent")
       assert_not @question.reload.cancelled?
       assert_equal @saturday, @question.result_option
+    end
+  end
+
+  test "the verdict reflects the signed-in player's pick, not the most recent pick" do
+    sign_in_as(@player)
+    submit_pick(@saturday)
+    sign_in_as(@author)
+    submit_pick(@sunday)
+
+    travel_to @locks_at do
+      post question_result_path(@question), params: { result: { answer_option_id: @saturday.id } }
+      follow_redirect!
+      assert_select "p", text: /Du bommet/
+      assert_select ".winner meter[value='1'][max='2']"
+
+      sign_in_as(@player)
+      get question_path(@question)
+      assert_select "p", text: /Full klaff/
     end
   end
 
