@@ -192,8 +192,11 @@ main {
 
 .hardware-switches {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.5rem;
+  max-inline-size: 100%;
   margin-inline-start: auto;
 }
 
@@ -234,6 +237,7 @@ main {
 
 #zero b {
   display: inline-grid;
+  flex: none;
   place-items: center;
   width: 1.25rem;
   height: 1.25rem;
@@ -604,6 +608,7 @@ label, legend {
 .questions {
   display: grid;
   gap: 0.625rem;
+  container-type: inline-size;
 }
 
 .questions a {
@@ -630,6 +635,19 @@ label, legend {
 .questions .cancelled { color: var(--error); }
 .questions .locked { color: #63452c; }
 .questions .resolved::before { content: "✦ "; }
+
+@container (inline-size < 10rem) {
+  .questions a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+
+  .questions b {
+    border: 0;
+    padding: 0;
+  }
+}
 
 #pick-tallies li {
   margin-top: 0.75rem;
