@@ -45,6 +45,20 @@ module PilotQuestions
       answers: [ "Minst 5 cm", "Under 5 cm" ],
       check_after: [ 2027, 1, 1 ]
     },
+    times_square_dog: {
+      title: "Får en hund skjermtid på Times Square?",
+      deadline: [ 2026, 12, 31, 23, 59 ],
+      source_url: "https://www.timessquarenyc.org/nye/nye-live-webcast",
+      result_rule: "Se det første minuttet etter midnatt i New York (1. januar 2027 kl. 06.00 norsk tid) i arrangørens offisielle sending. Ja hvis en ekte hund er synlig. Reklame og arkivklipp teller ikke. Hvis minuttet ikke kan sjekkes, venter vi med fasit.",
+      answers: %w[Ja Nei]
+    },
+    bigfoot: {
+      title: "Kommer Bigfoot på rapport i januar?",
+      deadline: [ 2026, 12, 31, 23, 59 ],
+      source_url: "https://www.bfro.net/GDB/newadd.asp?Show=AB",
+      result_rule: "Sjekk BFROs liste over nye rapporter 1. februar 2027 kl. 18.00 norsk tid. Ja hvis minst én oppføring gjelder en hendelse i januar 2027. Datoen for hendelsen teller, ikke publiseringsdatoen eller om Bigfoot finnes. En utilgjengelig liste gir ikke fasit.",
+      answers: %w[Ja Nei]
+    },
     jensen: {
       title: "Stiller Jensen Huang i skinnjakke på CES?",
       deadline: [ 2027, 1, 4, 23, 59 ],

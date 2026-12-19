@@ -33,7 +33,7 @@ User.create!(email_address: "deg@example.com", password: STDIN.getpass("Passord:
 
 Gå ut av konsollen og kjør `bin/rails 'pilot:seed[deg@example.com]'` med den ansattes adresse.
 Hvis det bare finnes én ansatt, holder `bin/rails pilot:seed`. Importen legger
-inn de sju godkjente spørsmålene og hopper over eksisterende eller utløpte
+inn de ni godkjente spørsmålene og hopper over eksisterende eller utløpte
 spørsmål. Den tar de gamle spørsmålene om julesnø og guttenavn ut av sentralen,
 men beholder lagrede svar. Carlsen-spørsmålet endres ikke.
 
@@ -42,8 +42,8 @@ pilotspørsmål. Den sjekker SSB (toroms og julehandel), USGS (jordskjelv) og
 Yr (Blindern), og skriver ut kilde eller grunn til at den må vente. For Trump
 foreslår den bare «Ja» ved treff i arkivet, med lenke til originalinnlegget.
 Uten treff må forfatteren sjekke manuelt. Sjekk SSB
-ved publisering: oppslag senere kan vise reviderte tall. Jensen Huang
-og Golden Globes leses manuelt. Kommandoen publiserer ingenting; bare
+ved publisering: oppslag senere kan vise reviderte tall. Times Square,
+Bigfoot, Jensen Huang og Golden Globes sjekkes manuelt. Kommandoen publiserer ingenting; bare
 forfatteren kan publisere den kontrollerte fasiten i Spåtelefonen.
 
 ## Sikkerhetskopi

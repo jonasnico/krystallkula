@@ -8,9 +8,9 @@ class PilotSeedTest < ActiveSupport::TestCase
     @host = users(:one)
   end
 
-  test "loads all seven approved questions under the given host without duplicates" do
+  test "loads all nine approved questions under the given host without duplicates" do
     travel_to Time.zone.local(2026, 12, 19) do
-      assert_difference("Question.count", 7) { seed_pilot }
+      assert_difference("Question.count", 9) { seed_pilot }
       assert_no_difference("Question.count") { seed_pilot }
     end
 
@@ -19,12 +19,18 @@ class PilotSeedTest < ActiveSupport::TestCase
     assert_equal Time.zone.local(2026, 12, 30, 23, 59), blindern.locks_at
     assert_match "31. desember", blindern.result_rule
     assert_equal [ "Minst 5 cm", "Under 5 cm" ], blindern.answer_options.pluck(:label)
-    assert_equal 7, Question.where(author: @host).where.not(result_rule: nil).count
+    assert_equal 9, Question.where(author: @host).where.not(result_rule: nil).count
+
+    [ "Får en hund skjermtid på Times Square?", "Kommer Bigfoot på rapport i januar?" ].each do |title|
+      question = Question.find_by!(title: title)
+      assert_equal Time.zone.local(2026, 12, 31, 23, 59), question.locks_at
+      assert_equal %w[Ja Nei], question.answer_options.pluck(:label)
+    end
   end
 
   test "skips expired questions rather than changing their deadlines" do
     travel_to Time.zone.local(2026, 12, 27) do
-      assert_difference("Question.count", 4) { seed_pilot }
+      assert_difference("Question.count", 6) { seed_pilot }
     end
 
     assert_not Question.exists?([ "locks_at <= ?", Time.zone.local(2026, 12, 27) ])
@@ -54,7 +60,7 @@ class PilotSeedTest < ActiveSupport::TestCase
 
   test "reports a locked question awaiting its source without saving a result" do
     travel_to(Time.zone.local(2026, 12, 19)) do
-      assert_difference("Question.count", 7) { seed_pilot }
+      seed_pilot
     end
     task = Rake::Task["pilot:check"]
     task.reenable
