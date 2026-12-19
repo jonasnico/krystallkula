@@ -598,6 +598,40 @@ label, legend {
   box-shadow: inset 0 2px 3px #84491955, 0 2px #67260f;
 }
 
+.question-return {
+  margin-block-end: 0.75rem;
+}
+
+.question-return .key {
+  inline-size: auto;
+  min-block-size: var(--target);
+}
+
+@media (width < 58rem) {
+  body:has(.question-return) .portal-link {
+    color: var(--cream);
+    font-family: inherit;
+  }
+
+  body:has(.question-return) .portal-link img {
+    display: none;
+  }
+}
+
+@media (min-height: 32rem) {
+  :root:has(.question-return) {
+    scroll-padding-block-start: 5rem;
+  }
+
+  .question-return {
+    position: sticky;
+    inset-block-start: 0.5rem;
+    z-index: 2;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+}
+
 .questions,
 #pick-tallies,
 .player-links {

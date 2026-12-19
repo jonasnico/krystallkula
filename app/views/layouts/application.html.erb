@@ -37,8 +37,9 @@
       <aside id="oracle" class="ticket" role="status"></aside>
       <%= tag.div(flash[:alert], role: "alert") if flash[:alert] %>
       <%= tag.div(flash[:notice], class: "ticket", role: "status") if flash[:notice] %>
+      <%= yield :overview_link %>
       <%= yield %>
-      <% if authenticated? && !current_page?(spaatelefonen_path) %>
+      <% if authenticated? && !current_page?(spaatelefonen_path) && !content_for?(:overview_link) %>
         <nav class="controls" aria-label="Sentralbord">
           <%= link_to "Til spåsentralen", spaatelefonen_path, id: "home", class: "key" %>
         </nav>

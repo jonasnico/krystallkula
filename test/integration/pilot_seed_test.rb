@@ -21,10 +21,32 @@ class PilotSeedTest < ActiveSupport::TestCase
     assert_equal [ "Minst 5 cm", "Under 5 cm" ], blindern.answer_options.pluck(:label)
     assert_equal 9, Question.where(author: @host).where.not(result_rule: nil).count
 
-    [ "Får en hund skjermtid på Times Square?", "Kommer Bigfoot på rapport i januar?" ].each do |title|
-      question = Question.find_by!(title: title)
+    %i[times_square_dog bigfoot].each do |key|
+      question = Question.find_by!(title: PilotQuestions::ENTRIES.fetch(key).fetch(:title))
       assert_equal Time.zone.local(2026, 12, 31, 23, 59), question.locks_at
       assert_equal %w[Ja Nei], question.answer_options.pluck(:label)
+    end
+  end
+
+  test "updates an existing pilot title in place without changing votes or custom rules" do
+    travel_to(Time.zone.local(2026, 12, 19)) do
+      entry = PilotQuestions::ENTRIES.fetch(:times_square_dog)
+      attrs = PilotQuestions.attributes(entry).merge(title: entry.fetch(:previous_title), author: @host)
+      question = Question.create!(**attrs, answer_options_attributes: entry.fetch(:answers).map { |label| { label: label } })
+      pick = question.picks.create!(user: users(:two), answer_option: question.answer_options.first)
+
+      custom_entry = PilotQuestions::ENTRIES.fetch(:bigfoot)
+      custom = Question.create!(
+        **PilotQuestions.attributes(custom_entry).merge(title: custom_entry.fetch(:previous_title), author: @host, result_rule: "En annen regel."),
+        answer_options_attributes: custom_entry.fetch(:answers).map { |label| { label: label } }
+      )
+
+      seed_pilot
+
+      assert_equal entry.fetch(:title), question.reload.title
+      assert_equal pick.answer_option_id, question.picks.sole.answer_option_id
+      assert_equal custom_entry.fetch(:previous_title), custom.reload.title
+      assert_not Question.exists?(title: custom_entry.fetch(:title))
     end
   end
 

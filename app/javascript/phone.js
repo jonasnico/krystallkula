@@ -1,6 +1,13 @@
 let audio;
 let lifts = 0;
 let glances = 0;
+let recording = 0;
+const recordings = [
+  "Opptak fra 1976: «Trykk firkant for å gå tilbake.» Firkanttasten er dessverre ikke oppfunnet på denne modellen.",
+  "Opptak fra 1981: «Hvis du hører din egen stemme fra i morgen, vennligst ikke avbryt.»",
+  "Opptak fra 1987: «Fremtiden er på linje to. Linje to ble dessverre inndratt ved siste budsjettkutt.»",
+  "Opptak fra 1993: «Ved mistanke om klarsyn, fyll ut skjema 4B. Vi sender det så snart vi vet når du trenger det.»"
+];
 const visions = [
   "Jeg ser en stor sum penger. Den går ut av kontoen din.",
   "En fremmed vil vite hvor du bor. Det er sannsynligvis et bud.",
@@ -181,10 +188,8 @@ document.addEventListener("turbo:load", () => {
   if (plate) {
     plate.disabled = false;
     plate.onclick = () => {
-      dispatch(
-        "Opptak fra 1976: «Trykk firkant for å gå tilbake.» Firkanttasten er dessverre ikke oppfunnet på denne modellen.",
-        [523, 392, 440, 330, 262]
-      );
+      dispatch(recordings[recording], [523, 392, 440, 330, 262]);
+      recording = (recording + 1) % recordings.length;
     };
   }
 

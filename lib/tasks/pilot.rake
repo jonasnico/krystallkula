@@ -16,8 +16,23 @@ namespace :pilot do
       PilotQuestions::ENTRIES.values.reverse_each do |entry|
         attributes = PilotQuestions.attributes(entry)
         title = attributes.fetch(:title)
+        previous = Question.find_by(author: host, title: entry[:previous_title]) if entry.key?(:previous_title)
         if Question.exists?(title: title)
           puts "Finnes allerede: #{title}"
+        elsif previous
+          previous.with_lock do
+            if !previous.locked? && !previous.cancelled? && !previous.resolved?
+              original_attributes = attributes.merge(title: entry.fetch(:previous_title))
+              if PilotQuestions.matches?(previous, original_attributes, entry)
+                previous.update!(title: title)
+                puts "Oppdaterte tittelen: #{title}"
+              else
+                warn "#{previous.title}: Spørsmålet er endret. Beholder det som det er."
+              end
+            else
+              warn "#{previous.title}: Spørsmålet er ikke åpent. Beholder det som det er."
+            end
+          end
         elsif attributes.fetch(:locks_at) <= Time.current
           puts "Fristen har gått ut: #{title}"
         else
@@ -51,10 +66,13 @@ namespace :pilot do
     PilotQuestions::ENTRIES.each do |key, entry|
       attributes = PilotQuestions.attributes(entry)
       question = Question.find_by(title: attributes.fetch(:title))
+      if !question && entry.key?(:previous_title)
+        attributes = attributes.merge(title: entry.fetch(:previous_title))
+        question = Question.find_by(title: attributes.fetch(:title))
+      end
       next unless question&.locked? && !question.cancelled? && !question.resolved?
 
-      unless attributes.all? { |name, value| question.public_send(name) == value } &&
-          question.answer_options.pluck(:label) == entry.fetch(:answers)
+      unless PilotQuestions.matches?(question, attributes, entry)
         warn "#{question.title}: Spørsmålet er endret. Sjekk manuelt."
         next
       end

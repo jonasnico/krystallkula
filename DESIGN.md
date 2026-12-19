@@ -44,7 +44,7 @@ Spådomsetaten er avsenderen. Spåtelefonen står på typeskiltet.
 Bruk [spaatelefonen-v2.html](spaatelefonen-v2.html) som referanse for stil,
 animasjoner, samspill og ordlyd i Spåtelefonen — med to faste unntak:
 både lydknappen og «0 Orakelet» sitter øverst i `.hardware` ved telefonrøret som
-mekaniske spesialknapper (mens bunnen er forbeholdt navigasjon til sentralen),
+mekaniske spesialknapper,
 og vi bruker «ansatt» (ikke «vert») for den interne `host`-rollen.
 
 Operatøren tar klarsyn på største
@@ -84,8 +84,9 @@ Ikke vis en kvittering før lagring er bekreftet.
 Ett apparat med ett display og ett sett taster. Ingen ekstra kort inni telefonen.
 Øverst står aktuell linje, deretter spørsmålet og nødvendig kontekst. Tastene
 under viser valgene. Mørk tast er neste hovedhandling. Lydknappen og «0 Orakelet»
-sitter øverst ved typeskiltet og telefonrøret, mens bunnen er forbeholdt
-navigasjon tilbake til sentralen fra undersidene. Når et påskeegg eller orakelet
+sitter øverst ved typeskiltet og telefonrøret. På spørsmålssiden ligger
+«Alle spådommer» over displayet; på andre undersider ligger returtasten
+nederst. Når et påskeegg eller orakelet
 åpner en lapp, står telefonrøret av gaffelen til man trykker «Legg på».
 Ingen funksjon skal kreve at man husker et nummer.
 

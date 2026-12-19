@@ -55,16 +55,30 @@ class PortalSystemTest < ApplicationSystemTestCase
     [ 320, 928, 1280 ].each do |width|
       page.current_window.resize_to(width, 800)
       assert_selector ".glass", text: question.result_rule
+      assert_link "Alle spådommer", href: spaatelefonen_path
       assert_fits_viewport
     end
     page.current_window.resize_to(320, 800)
     choose "Ja"
+    recordings = 4.times.map do
+      click_button "Spåtelefonen"
+      recording = find("#oracle p", text: /Opptak fra/).text
+      click_button "Legg på"
+      recording
+    end
+    assert_equal 4, recordings.uniq.size
+    click_button "Spåtelefonen"
+    assert_selector "#oracle p", exact_text: recordings.first
+    click_button "Legg på"
+    assert_checked_field "Ja"
     assert_fits_viewport
     click_button "Avgi spådom"
     assert_selector "[role=status]", text: "Du spådde: Ja."
     assert_checked_field "Ja"
     assert_fits_viewport
 
+    click_link "Alle spådommer"
+    assert_current_path spaatelefonen_path
     click_link "Til Krystallkula"
     assert_current_path root_path
     find("#lift").click

@@ -1,3 +1,11 @@
+<% content_for :overview_link do %>
+  <nav class="question-return" aria-label="Spåsentralen">
+    <%= link_to spaatelefonen_path, id: "home", class: "key" do %>
+      <span aria-hidden="true">←</span> Alle spådommer
+    <% end %>
+  </nav>
+<% end %>
+
 <% status_label =
   if @question.cancelled?
     "Brutt forbindelse"
