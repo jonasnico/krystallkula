@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="108" viewBox="0 0 460 108" role="img" aria-labelledby="title">
+  <title id="title">Krystallkula</title>
+  <rect x="1" y="1" width="458" height="106" rx="53" fill="#103d34" stroke="#ffca64" stroke-width="2"/>
+  <g transform="translate(12 12) scale(1.3125)">
+    <circle cx="32" cy="32" r="30" fill="#f57926" stroke="#ffca64" stroke-width="2"/>
+    <path d="M6 32Q32 2 58 32Q32 62 6 32Z" fill="#fff0c6" stroke="#103d34" stroke-width="3"/>
+    <circle cx="32" cy="32" r="13" fill="#103d34"/>
+    <path d="M32 20Q33 31 41 32Q33 33 32 44Q31 33 23 32Q31 31 32 20" fill="#fff0c6"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-style="italic" font-size="60" letter-spacing="-3">
+    <text id="name" x="107" y="76" textLength="312" lengthAdjust="spacingAndGlyphs" fill="#b3441a">Krystallkula</text>
+    <text x="107" y="72" textLength="312" lengthAdjust="spacingAndGlyphs" fill="#fff0c6">Krystallkula</text>
+  </g>
+</svg>
