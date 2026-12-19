@@ -17,7 +17,7 @@ class SessionsController < ApplicationController
   def destroy
     player = !Current.user.host?
     terminate_session
-    notice = "Kontakt verten for å få en ny lenke til profilen din." if player
+    notice = "Be en ansatt om en ny lenke til profilen din." if player
     redirect_to new_session_path, notice: notice, status: :see_other
   end
 end

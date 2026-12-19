@@ -37,7 +37,7 @@
             <span><%= Current.user.nickname %></span>
           <% end %>
           <%= button_to "Logg ut", session_path, method: :delete,
-                form: { data: { turbo_confirm: ("Du trenger en ny lenke fra verten for å logge inn igjen. Logge ut?" unless Current.user.host?) } } %>
+                form: { data: { turbo_confirm: ("Du trenger en ny lenke fra en ansatt for å logge inn igjen. Logge ut?" unless Current.user.host?) } } %>
         </div>
       <% end %>
     </header>
