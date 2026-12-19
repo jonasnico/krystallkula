@@ -57,7 +57,7 @@ class QuestionsController < ApplicationController
     deleted = @question.with_lock { @question.editable? && @question.destroy! }
 
     if deleted
-      redirect_to root_path, notice: "Spørsmålet er slettet.", status: :see_other
+      redirect_to spaatelefonen_path, notice: "Spørsmålet er slettet.", status: :see_other
     else
       redirect_uneditable_question
     end

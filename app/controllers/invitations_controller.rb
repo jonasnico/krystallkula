@@ -32,7 +32,7 @@ class InvitationsController < ApplicationController
 
   private
     def skip_for_signed_in_user
-      redirect_to root_path, status: :see_other if authenticated?
+      redirect_to spaatelefonen_path, status: :see_other if authenticated?
     end
 
     def load_invitation
@@ -43,6 +43,6 @@ class InvitationsController < ApplicationController
 
     def sign_in_player(player)
       start_new_session_for player
-      redirect_to root_path, status: :see_other
+      redirect_to spaatelefonen_path, status: :see_other
     end
 end

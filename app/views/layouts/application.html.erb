@@ -10,20 +10,24 @@
 
     <%= yield :head %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <%= favicon_link_tag "icon.png", type: "image/png" %>
+    <%= favicon_link_tag "icon.svg", type: "image/svg+xml" %>
+    <%= favicon_link_tag "icon.png", rel: "apple-touch-icon", type: "image/png" %>
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag controller_name == "portal" ? "portal" : "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
     <header>
-      <%= link_to root_path, class: "wordmark" do %>
-        <%= image_tag "/icon.svg", alt: "", size: "48x48" %>
-        Krystallkula
+      <% if content_for?(:masthead) %>
+        <%= yield :masthead %>
+      <% else %>
+        <%= link_to root_path, class: "wordmark" do %>
+          <%= image_tag "icon.svg", alt: "", size: "48x48" %>
+          Krystallkula
+        <% end %>
+        <%= link_to "Til portalen", root_path %>
       <% end %>
       <% if authenticated? %>
         <div class="account">
@@ -33,7 +37,7 @@
             <span><%= Current.user.nickname %></span>
           <% end %>
           <%= button_to "Logg ut", session_path, method: :delete,
-                form: { data: { turbo_confirm: ("Du trenger en ny lenke fra verten for å logge inn igjen. Logge ut?" unless Current.user.host?) } } %>
+                form: { data: { turbo_confirm: ("Du trenger en ny lenke fra en ansatt for å logge inn igjen. Logge ut?" unless Current.user.host?) } } %>
         </div>
       <% end %>
     </header>
