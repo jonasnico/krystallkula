@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="nb">
+  <head>
+    <title><%= content_for(:title) || "Krystallkula" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="application-name" content="Krystallkula">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header>
+      <%= link_to "Krystallkula", root_path %>
+      <% if authenticated? %>
+        <div class="account">
+          <% if Current.user.host? %>
+            <%= link_to "Invitasjoner", invitation_links_path %>
+          <% else %>
+            <span><%= Current.user.nickname %></span>
+          <% end %>
+          <%= button_to "Logg ut", session_path, method: :delete,
+                form: { data: { turbo_confirm: ("Du trenger en ny lenke fra verten for å logge inn igjen. Logge ut?" unless Current.user.host?) } } %>
+        </div>
+      <% end %>
+    </header>
+    <main>
+      <%= tag.div(flash[:alert], role: "alert") if flash[:alert] %>
+      <%= tag.div(flash[:notice], role: "status") if flash[:notice] %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

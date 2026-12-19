@@ -1,0 +1,9 @@
+<fieldset>
+  <legend><%= legend %></legend>
+  <%= form.collection_radio_buttons :answer_option_id, @question.answer_options, :id, :label do |option| %>
+    <%= option.label class: "option" do %>
+      <%= option.radio_button required: true %>
+      <%= option.text %>
+    <% end %>
+  <% end %>
+</fieldset>

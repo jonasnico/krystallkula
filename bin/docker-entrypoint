@@ -1,0 +1,19 @@
+#!/bin/bash -e
+
+if [ "$(id -u)" -eq 0 ]; then
+  if [ -n "${FLY_APP_NAME:-}" ]; then
+    storage="${SQLITE_DIRECTORY:?Missing SQLITE_DIRECTORY}"
+    if ! mountpoint -q "$(dirname "$storage")"; then
+      echo "SQLite directory must be on the Fly volume: $storage" >&2
+      exit 1
+    fi
+    install -d -m 0700 -o rails -g rails "$storage"
+  fi
+  exec setpriv --reuid=rails --regid=rails --init-groups "$0" "$@"
+fi
+
+if [ "$1" = "./bin/rails" ] && [ "$2" = "server" ]; then
+  ./bin/rails db:prepare
+fi
+
+exec "${@}"

@@ -1,0 +1,28 @@
+app = "krystallkula"
+primary_region = "fra"
+
+[env]
+  SQLITE_DIRECTORY = "/data/krystallkula"
+
+[mounts]
+  source = "krystallkula_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/up"
+    grace_period = "15s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "256mb"

@@ -1,0 +1,28 @@
+<% content_for :head, tag.meta(name: "turbo-cache-control", content: "no-cache") %>
+
+<h1>Invitasjoner</h1>
+<p>Del gruppelenka i chatten. Den varer i én uke. Lager du en ny, stenges den gamle.</p>
+<%= button_to "Lag gruppelenke", invitation_links_path %>
+
+<% @invitations.each do |invitation| %>
+  <% label = invitation.user ? "Personlig lenke til #{invitation.user.nickname}" : "Lenke til gruppechatten" %>
+  <section class="field">
+    <%= label_tag dom_id(invitation), label %>
+    <%= text_field_tag dom_id(invitation), invitation_url(token: invitation.token), readonly: true, autocomplete: "off" %>
+    <small>Utløper <%= time_tag invitation.expires_at, format: "%d.%m.%Y kl. %H:%M" %>.</small>
+    <%= button_to (invitation.user ? "Steng lenka til #{invitation.user.nickname}" : "Steng gruppelenka"),
+          invitation_link_path(invitation), method: :delete %>
+  </section>
+<% end %>
+
+<h2>Hjelp en spiller tilbake</h2>
+<p>Send den personlige lenka bare til spilleren. Den kan brukes én gang og varer i 30 minutter.</p>
+<% if @players.any? %>
+  <ul>
+    <% @players.each do |player| %>
+      <li><%= button_to "Lag personlig lenke til #{player.nickname}", invitation_links_path, params: { user_id: player.id } %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Ingen har blitt med ennå.</p>
+<% end %>

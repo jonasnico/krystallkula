@@ -1,0 +1,38 @@
+<h1>Nytt spørsmål</h1>
+
+<% if @question.errors.any? %>
+  <ul role="alert">
+    <% @question.errors.each do |error| %>
+      <li><%= error.message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @question, class: "fields" do |form| %>
+  <div class="field">
+    <%= form.label :title, "Spørsmål" %>
+    <%= form.text_field :title, required: true %>
+  </div>
+
+  <fieldset class="fields">
+    <legend>Svaralternativer</legend>
+    <%= form.fields_for :answer_options do |option| %>
+      <div class="field">
+        <%= option.label :label, option.index < 2 ? "Alternativ #{option.index + 1}" : "Alternativ #{option.index + 1} (valgfritt)" %>
+        <%= option.text_field :label, required: option.index < 2 %>
+      </div>
+    <% end %>
+  </fieldset>
+
+  <div class="field">
+    <%= form.label :locks_at, "Frist (norsk tid)" %>
+    <%= form.datetime_local_field :locks_at, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :source_url, "Lenke til kilden som avgjør fasiten (https://)" %>
+    <%= form.url_field :source_url, required: true %>
+  </div>
+
+  <%= form.submit "Legg ut spørsmålet" %>
+<% end %>

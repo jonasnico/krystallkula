@@ -1,0 +1,13 @@
+<h1>Logg inn</h1>
+
+<%= form_with url: session_path, class: "fields" do |form| %>
+  <div class="field">
+    <%= form.label :email_address, "E-post" %>
+    <%= form.email_field :email_address, required: true, autocomplete: "username", spellcheck: false, value: params[:email_address] %>
+  </div>
+  <div class="field">
+    <%= form.label :password, "Passord" %>
+    <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72 %>
+  </div>
+  <%= form.submit "Logg inn" %>
+<% end %>

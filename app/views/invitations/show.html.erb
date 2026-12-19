@@ -1,0 +1,25 @@
+<% content_for :head, tag.meta(name: "turbo-cache-control", content: "no-cache") %>
+
+<% if @invitation.user %>
+  <h1>Hei, <%= @invitation.user.nickname %>!</h1>
+  <p>Fortsett med den gamle profilen din. Du beholder alle svarene dine.</p>
+  <%= form_with url: invitation_path do |form| %>
+    <%= hidden_field_tag :token, @token %>
+    <%= form.submit "Fortsett med profilen min" %>
+  <% end %>
+<% else %>
+  <h1>Bli med</h1>
+  <%= form_with model: @player, url: invitation_path, class: "fields" do |form| %>
+    <%= hidden_field_tag :token, @token %>
+    <div class="field">
+      <%= form.label :nickname, "Kallenavn" %>
+      <%= form.text_field :nickname, required: true, maxlength: User::NICKNAME_LIMIT, autocomplete: "nickname",
+            autofocus: @player.errors.any?, aria: { invalid: (@player.errors.any? || nil), describedby: "nickname-help" } %>
+      <small id="nickname-help">Det er dette navnet gjengen ser. Du trenger ikke e-post eller passord.</small>
+      <% if @player.errors.any? %>
+        <p role="alert"><%= @player.errors.map(&:message).to_sentence %></p>
+      <% end %>
+    </div>
+    <%= form.submit "Bli med" %>
+  <% end %>
+<% end %>

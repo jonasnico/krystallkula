@@ -1,0 +1,22 @@
+default: &default
+  adapter: sqlite3
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+development:
+  <<: *default
+  database: storage/development.sqlite3
+
+test:
+  <<: *default
+  database: storage/test.sqlite3
+
+<% production_directory = ENV["FLY_APP_NAME"].present? ? ENV.fetch("SQLITE_DIRECTORY") : ENV.fetch("SQLITE_DIRECTORY", "storage") %>
+production:
+  primary:
+    <<: *default
+    database: <%= File.join(production_directory, "production.sqlite3").to_json %>
+  cache:
+    <<: *default
+    database: <%= File.join(production_directory, "production_cache.sqlite3").to_json %>
+    migrations_paths: db/cache_migrate

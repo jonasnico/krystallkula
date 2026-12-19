@@ -1,0 +1,63 @@
+body {
+  max-inline-size: 40rem;
+  margin: 1.5rem auto;
+  padding-inline: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid #999;
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+input, button {
+  font: inherit;
+}
+
+button, input:not([type="radio"]) {
+  box-sizing: border-box;
+  min-block-size: 3rem;
+  padding-inline: 0.75rem;
+}
+
+.fields, .field {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  gap: 0.25rem;
+}
+
+.fields > input[type="submit"] {
+  justify-self: start;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 3rem;
+}
+
+.questions li {
+  margin-block: 0.75rem;
+}
+
+.questions span {
+  display: block;
+}

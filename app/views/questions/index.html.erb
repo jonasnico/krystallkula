@@ -1,0 +1,20 @@
+<h1>Spørsmål</h1>
+<p><%= link_to "Legg ut et spørsmål", new_question_path %></p>
+
+<% if @questions.any? %>
+  <ul class="questions">
+    <% @questions.each do |question| %>
+      <li>
+        <%= link_to question.title, question %>
+        <span>
+          <% if question.resolved? %>Fasiten er klar
+          <% elsif question.locked? %>Venter på fasit
+          <% else %>Åpent for svar
+          <% end %>
+        </span>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Ingen spørsmål ennå.</p>
+<% end %>
