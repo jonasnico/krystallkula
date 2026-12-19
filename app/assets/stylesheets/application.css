@@ -486,12 +486,12 @@ header :focus-visible,
   outline-color: var(--amber);
 }
 
-input, button {
+input, button, textarea {
   font: inherit;
   color: inherit;
 }
 
-button,
+button, textarea,
 input:where(:not([type="radio"], [type="checkbox"], [type="hidden"])) {
   min-inline-size: 0;
   max-inline-size: 100%;
@@ -501,6 +501,7 @@ input:where(:not([type="radio"], [type="checkbox"], [type="hidden"])) {
   border-radius: var(--field-radius);
 }
 
+.field textarea,
 .field input:not([type="checkbox"], [type="radio"], [type="hidden"]) {
   inline-size: 100%;
   background: #fff9e5;

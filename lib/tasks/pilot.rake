@@ -1,40 +1,28 @@
-namespace :pilot do
-  desc "Legg inn pilotspørsmålene som fortsatt er åpne"
-  task :seed, [ :host_email ] => :environment do |_, args|
-    host = User.hosts.find_by(email_address: args[:host_email])
-    abort "Opprett vertskontoen først. Bruk bin/rails 'pilot:seed[vertens e-post]'." unless host
+require_relative "../pilot_questions"
+require_relative "../pilot_result_check"
 
-    questions = [
-      {
-        title: "Måler Blindern minst 5 cm snø på bakken kl. 07.00 på julaften 2026?",
-        locks_at: Time.zone.local(2026, 12, 24),
-        source_url: "https://seklima.met.no/observations/",
-        answers: %w[Ja Nei]
-      },
-      {
-        title: "Hvor mange VM-gull tar Magnus Carlsen i hurtig- og lynsjakk i 2026?",
-        locks_at: Time.zone.local(2026, 12, 26),
-        source_url: "https://worldrapidandblitz.fide.com/",
-        answers: %w[Ingen Ett To]
-      },
-      {
-        title: "Hvilket navn står først på SSBs liste over guttenavn i 2026?",
-        locks_at: Time.zone.local(2027, 1, 1),
-        source_url: "https://www.ssb.no/befolkning/navn/statistikk/navn",
-        answers: [ "Noah", "Jakob", "Et annet navn" ]
-      }
-    ]
+namespace :pilot do
+  desc "Legg inn de godkjente pilotspørsmålene som fortsatt er åpne"
+  task :seed, [ :host_email ] => :environment do |_, args|
+    hosts = User.hosts
+    host = if args[:host_email].present?
+      hosts.find_by(email_address: args[:host_email])
+    elsif hosts.one?
+      hosts.first
+    end
+    abort "Oppgi en ansatt: bin/rails 'pilot:seed[epost]'." unless host
 
     Question.transaction do
-      questions.each do |entry|
-        title = entry.fetch(:title)
+      PilotQuestions::ENTRIES.values.reverse_each do |entry|
+        attributes = PilotQuestions.attributes(entry)
+        title = attributes.fetch(:title)
         if Question.exists?(title: title)
           puts "Finnes allerede: #{title}"
-        elsif entry.fetch(:locks_at) <= Time.current
+        elsif attributes.fetch(:locks_at) <= Time.current
           puts "Fristen har gått ut: #{title}"
         else
           Question.create!(
-            **entry.except(:answers),
+            **attributes,
             author: host,
             answer_options_attributes: entry.fetch(:answers).map { |label| { label: label } }
           )
@@ -42,5 +30,35 @@ namespace :pilot do
         end
       end
     end
+  end
+
+  desc "Sjekk kildene til låste pilotspørsmål uten å publisere fasit"
+  task check: :environment do
+    failed = false
+    PilotQuestions::ENTRIES.each do |key, entry|
+      attributes = PilotQuestions.attributes(entry)
+      question = Question.find_by(title: attributes.fetch(:title))
+      next unless question&.locked? && !question.cancelled? && !question.resolved?
+
+      unless attributes.all? { |name, value| question.public_send(name) == value } &&
+          question.answer_options.pluck(:label) == entry.fetch(:answers)
+        warn "#{question.title}: Spørsmålet er endret. Sjekk manuelt."
+        next
+      end
+
+      result = PilotResultCheck.call(key, entry)
+      if result
+        label, evidence = result
+        puts "#{question.title}: Forslag: #{label} (#{evidence})."
+      else
+        puts "#{question.title}: Sjekk manuelt i #{question.source_url}"
+      end
+    rescue PilotResultCheck::Pending => error
+      puts "#{question.title}: Venter på fasit (#{error.message})."
+    rescue PilotResultCheck::SourceError => error
+      failed = true
+      warn "#{question.title}: #{error.message}"
+    end
+    abort "Én eller flere kilder kunne ikke sjekkes." if failed
   end
 end

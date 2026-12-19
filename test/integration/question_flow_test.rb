@@ -33,6 +33,7 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
         question: {
           title: "Blir Noah mest populært?",
           source_url: "https://www.ssb.no/",
+          result_rule: "Bruk førsteplassen på SSBs liste.",
           locks_at: @locks_at.strftime("%Y-%m-%dT%H:%M"),
           answer_options_attributes: { "0" => { label: "Ja" }, "1" => { label: "Nei" }, "2" => { label: "" } }
         }
@@ -44,6 +45,9 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
     assert_equal @player, question.author
     assert_equal @locks_at, question.locks_at
     assert_equal [ "Ja", "Nei" ], question.answer_options.pluck(:label)
+    follow_redirect!
+    assert_select ".glass h2", text: "Slik avgjøres det"
+    assert_select ".glass p", text: "Bruk førsteplassen på SSBs liste."
   end
 
   test "invalid sources and insufficient choices keep the question off the board" do
@@ -91,7 +95,7 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
 
       assert_select "[role=alert]", text: "Fristen har gått ut."
       assert_select "#pick-tallies li", text: /Søndag\s+1 av 1\s+Kari/
-      assert_select "p", text: "Svarene er låst. Skjebnen har ikke oppgitt ventetid."
+      assert_select ".glass p", text: "Spådommene er låst. Venter på fasit."
       assert_equal @sunday, @question.picks.find_by!(user: @player).answer_option
     end
   end

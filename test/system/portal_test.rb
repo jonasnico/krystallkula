@@ -26,6 +26,7 @@ class PortalSystemTest < ApplicationSystemTestCase
     question = Question.create!(
       author: users(:one), title: "Blir det snø på Blindern på julaften?",
       locks_at: 1.day.from_now, source_url: "https://seklima.met.no/",
+      result_rule: "Bruk snødybden målt på Blindern. Nøyaktig 5 cm teller som ja. Mangler målingen, venter vi på fasit.",
       answer_options_attributes: [ { label: "Ja" }, { label: "Nei" } ]
     )
 
@@ -37,6 +38,12 @@ class PortalSystemTest < ApplicationSystemTestCase
     assert_current_path spaatelefonen_path
     assert_fits_viewport
     click_link question.title
+    [ 320, 928, 1280 ].each do |width|
+      page.current_window.resize_to(width, 800)
+      assert_selector ".glass", text: question.result_rule
+      assert_fits_viewport
+    end
+    page.current_window.resize_to(320, 800)
     choose "Ja"
     assert_fits_viewport
     click_button "Avgi spådom"

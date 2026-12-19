@@ -78,7 +78,7 @@ class QuestionsController < ApplicationController
 
     def question_params(editing: false)
       option_fields = editing ? %i[id label _destroy] : %i[label]
-      params.expect(question: [ :title, :source_url, :locks_at, answer_options_attributes: [ option_fields ] ])
+      params.expect(question: [ :title, :source_url, :result_rule, :locks_at, answer_options_attributes: [ option_fields ] ])
     end
 
     def build_empty_options
