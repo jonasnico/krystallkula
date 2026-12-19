@@ -170,7 +170,7 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
     assert_difference("Question.count", -1) do
       assert_difference("AnswerOption.count", -2) { delete question_path(@question) }
     end
-    assert_redirected_to root_path
+    assert_redirected_to spaatelefonen_path
   end
 
   test "a player cannot manage questions even when they authored one" do
@@ -215,7 +215,7 @@ class QuestionFlowTest < ActionDispatch::IntegrationTest
     assert_select "p", text: "Avlyst: Kilden er trukket."
     assert_select "#pick-tallies", count: 0
 
-    get root_path
+    get spaatelefonen_path
     assert_select ".questions li span", text: "Avlyst"
 
     sign_in_as(@player)

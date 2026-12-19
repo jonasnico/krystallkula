@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
-  root "questions#index"
+  root "portal#show"
+  get "spaatelefonen", to: "questions#index"
 
   resource :session
   resource :invitation, only: %i[show create], path: "bli-med"

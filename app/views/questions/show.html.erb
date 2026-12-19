@@ -1,4 +1,4 @@
-<p><%= link_to "Alle spørsmål", root_path %></p>
+<p><%= link_to "Alle spørsmål", spaatelefonen_path %></p>
 <h1><%= @question.title %></h1>
 <p>Frist: <%= time_tag @question.locks_at, format: "%d.%m.%Y kl. %H:%M" %> norsk tid</p>
 <p><%= link_to "Se kilden", @question.source_url %></p>

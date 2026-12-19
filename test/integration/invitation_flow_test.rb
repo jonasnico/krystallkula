@@ -15,7 +15,7 @@ class InvitationFlowTest < ActionDispatch::IntegrationTest
 
     assert_difference("User.players.count", 2) do
       post invitation_path, params: { token: @invitation.token, user: { nickname: "  Jonas  " } }
-      assert_redirected_to root_path
+      assert_redirected_to spaatelefonen_path
       follow_redirect!
       assert_select ".account span", text: "Jonas"
 
@@ -32,7 +32,7 @@ class InvitationFlowTest < ActionDispatch::IntegrationTest
 
     assert_no_difference("User.count") do
       get invitation_path(token: @invitation.token)
-      assert_redirected_to root_path
+      assert_redirected_to spaatelefonen_path
     end
   end
 
