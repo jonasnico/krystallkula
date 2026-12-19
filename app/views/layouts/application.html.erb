@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="nb">
   <head>
-    <title><%= content_for(:title) || "Krystallkula" %></title>
+    <% portal = controller_name == "portal" %>
+    <title><%= content_for(:title) || (portal ? "Krystallkula" : "Spåtelefonen · Krystallkula") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="application-name" content="Krystallkula">
     <meta name="theme-color" content="#103d34">
@@ -14,7 +15,7 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%= stylesheet_link_tag controller_name == "portal" ? "portal" : "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag portal ? "portal" : "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
@@ -23,10 +24,12 @@
       <% if content_for?(:masthead) %>
         <%= yield :masthead %>
       <% else %>
+        <%= render "layouts/poster" %>
         <%= link_to root_path, class: "wordmark" do %>
           <%= image_tag "/icon.svg", alt: "", size: "48x48" %>
           Krystallkula
         <% end %>
+        <p class="service">Rikstelefonen til det hinsidige</p>
         <%= link_to "Til portalen", root_path if authenticated? %>
       <% end %>
       <% if authenticated? %>
@@ -42,9 +45,24 @@
       <% end %>
     </header>
     <main>
+      <% unless portal %>
+        <%= render "layouts/receiver" %>
+        <div class="hardware">
+          <strong>Spåtelefonen</strong>
+          <span class="speaker"></span>
+          <button type="button" id="sound" hidden aria-pressed="false">Lyd av</button>
+        </div>
+        <div id="oracle" role="status"></div>
+      <% end %>
       <%= tag.div(flash[:alert], role: "alert") if flash[:alert] %>
       <%= tag.div(flash[:notice], role: "status") if flash[:notice] %>
       <%= yield %>
+      <% unless portal %>
+        <nav class="controls" aria-label="Sentralbord">
+          <button type="button" id="zero" hidden>⓪ Orakelet</button>
+          <%= link_to "Sentralen", spaatelefonen_path if authenticated? && !current_page?(spaatelefonen_path) %>
+        </nav>
+      <% end %>
     </main>
   </body>
 </html>

@@ -1,21 +1,28 @@
-<h1>Spørsmål</h1>
+<h1>Hva vil du spå om?</h1>
 <p><%= link_to "Legg ut et spørsmål", new_question_path %></p>
 
 <% if @questions.any? %>
   <ul class="questions">
-    <% @questions.each do |question| %>
+    <% @questions.each_with_index do |question, index| %>
       <li>
-        <%= link_to question.title, question %>
-        <span>
-          <% if question.cancelled? %>Avlyst
-          <% elsif question.resolved? %>Fasiten er klar
-          <% elsif question.locked? %>Venter på fasit
-          <% else %>Åpent for svar
-          <% end %>
-        </span>
+        <%= link_to question do %>
+          <b aria-hidden="true"><%= index + 1 %></b>
+          <div>
+            <%= question.title %>
+            <% if question.cancelled? %>
+              <span class="cancelled">Avlyst</span>
+            <% elsif question.resolved? %>
+              <span class="resolved">Fasiten er klar</span>
+            <% elsif question.locked? %>
+              <span class="locked">Venter på fasit</span>
+            <% else %>
+              <span>Åpent for svar</span>
+            <% end %>
+          </div>
+        <% end %>
       </li>
     <% end %>
   </ul>
 <% else %>
-  <p>Ingen spørsmål ennå.</p>
+  <p>Stille på linja. Ingen har bedt om et glimt av fremtiden ennå.</p>
 <% end %>

@@ -15,7 +15,7 @@ class PicksController < ApplicationController
     end
 
     if pick.errors.empty?
-      redirect_to question, notice: "Svaret ditt er lagret.", status: :see_other
+      redirect_to question, notice: "Spådommen er journalført. Du kan ombestemme deg før fristen.", status: :see_other
     else
       redirect_to question, alert: pick.errors.full_messages.to_sentence, status: :see_other
     end
