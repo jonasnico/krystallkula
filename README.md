@@ -27,7 +27,7 @@ Lenker fra `localhost` virker bare på maskinen appen kjører på.
 Sjekk **Billing** i den personlige Fly-organisasjonen før du oppretter noe.
 Forbruket summeres på tvers av apper i organisasjonen. [Free-planen](https://docs.fly.io/about/free-plan/)
 har $5 inkludert, ikke et hardt kostnadstak. Oppsettet bruker én maskin i Frankfurt,
-256 MB RAM og autostopp. Volumet koster også når maskinen sover.
+512 MB RAM og autostopp. Volumet koster også når maskinen sover.
 
 Fra repoet, med `flyctl` innlogget: sjekk at appnavnet i `fly.toml` er ledig,
 og erstatt `DIN_ORG` med navnet på den personlige Free-organisasjonen din.
