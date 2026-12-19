@@ -1,3 +1,11 @@
+<% content_for :overview_link do %>
+  <nav class="question-return" aria-label="Spåsentralen">
+    <%= link_to spaatelefonen_path, id: "home", class: "key" do %>
+      <span aria-hidden="true">←</span> Alle spådommer
+    <% end %>
+  </nav>
+<% end %>
+
 <% status_label =
   if @question.cancelled?
     "Brutt forbindelse"
@@ -24,7 +32,7 @@
         <p class="sub award">Du spådde ikke denne gangen.</p>
       <% end %>
     <% else %>
-      <p class="sub">Svarene er låst. Skjebnen har ikke oppgitt ventetid.</p>
+      <p class="sub">Spådommene er låst. Venter på fasit.</p>
     <% end %>
   <% else %>
     <p class="sub">Andres spådommer er hemmelige frem til fristen.</p>
@@ -35,11 +43,15 @@
   <% end %>
 
   <p class="sub">Frist: <%= oslo_time_tag @question.locks_at %> norsk tid</p>
+  <% if @question.result_rule.present? %>
+    <h2>Slik avgjøres det</h2>
+    <p class="sub"><%= @question.result_rule %></p>
+  <% end %>
   <p><%= link_to "Se den jordiske kilden", @question.source_url, target: "_blank", rel: "noopener noreferrer" %></p>
 
   <% if @locked %>
     <% total = @picks_by_option.values.sum(&:size) %>
-    <h2><%= total.positive? ? "Slik spådde de klarsynte" : "Ingen rakk å spå." %></h2>
+    <h2><%= total.positive? ? "Slik spådde gruppa" : "Ingen rakk å spå." %></h2>
     <ul id="pick-tallies">
       <% @question.answer_options.each do |option| %>
         <% picks = @picks_by_option.fetch(option.id, []) %>

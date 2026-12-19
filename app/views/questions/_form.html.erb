@@ -38,5 +38,11 @@
     <%= form.url_field :source_url, required: true %>
   </div>
 
+  <div class="field">
+    <%= form.label :result_rule, "Slik avgjøres det (valgfritt)" %>
+    <small id="result-rule-hint">Skriv hva som sjekkes, hvilken periode som teller og hvor grensen går.</small>
+    <%= form.text_area :result_rule, rows: 3, maxlength: Question::RESULT_RULE_LIMIT, aria: { describedby: "result-rule-hint" } %>
+  </div>
+
   <%= form.submit submit_label %>
 <% end %>

@@ -3,7 +3,7 @@ class QuestionsController < ApplicationController
   before_action :require_editable_question, only: %i[edit confirm_deletion]
 
   def index
-    @questions = Question.order(created_at: :desc)
+    @questions = Question.where(archived_at: nil).order(created_at: :desc)
   end
 
   def show
@@ -78,7 +78,7 @@ class QuestionsController < ApplicationController
 
     def question_params(editing: false)
       option_fields = editing ? %i[id label _destroy] : %i[label]
-      params.expect(question: [ :title, :source_url, :locks_at, answer_options_attributes: [ option_fields ] ])
+      params.expect(question: [ :title, :source_url, :result_rule, :locks_at, answer_options_attributes: [ option_fields ] ])
     end
 
     def build_empty_options

@@ -26,6 +26,13 @@ class PortalSystemTest < ApplicationSystemTestCase
     question = Question.create!(
       author: users(:one), title: "Blir det snø på Blindern på julaften?",
       locks_at: 1.day.from_now, source_url: "https://seklima.met.no/",
+      result_rule: "Bruk snødybden målt på Blindern. Nøyaktig 5 cm teller som ja. Mangler målingen, venter vi på fasit.",
+      answer_options_attributes: [ { label: "Ja" }, { label: "Nei" } ]
+    )
+    archived = Question.create!(
+      author: users(:one), title: "Det gamle snøspørsmålet",
+      locks_at: 1.day.from_now, source_url: "https://seklima.met.no/",
+      archived_at: Time.current, cancelled_at: Time.current, cancellation_reason: "Spørsmålet er erstattet i piloten.",
       answer_options_attributes: [ { label: "Ja" }, { label: "Nei" } ]
     )
 
@@ -35,15 +42,43 @@ class PortalSystemTest < ApplicationSystemTestCase
     assert_fits_viewport
     click_button "Sett meg over"
     assert_current_path spaatelefonen_path
-    assert_fits_viewport
+    [ 320, 928, 1280 ].each do |width|
+      page.current_window.resize_to(width, 800)
+      assert_link question.title
+      assert_no_link archived.title
+      assert_fits_viewport
+    end
+    visit question_path(archived)
+    assert_text archived.cancellation_reason
+    visit spaatelefonen_path
     click_link question.title
+    [ 320, 928, 1280 ].each do |width|
+      page.current_window.resize_to(width, 800)
+      assert_selector ".glass", text: question.result_rule
+      assert_link "Alle spådommer", href: spaatelefonen_path
+      assert_fits_viewport
+    end
+    page.current_window.resize_to(320, 800)
     choose "Ja"
+    recordings = 4.times.map do
+      click_button "Spåtelefonen"
+      recording = find("#oracle p", text: /Opptak fra/).text
+      click_button "Legg på"
+      recording
+    end
+    assert_equal 4, recordings.uniq.size
+    click_button "Spåtelefonen"
+    assert_selector "#oracle p", exact_text: recordings.first
+    click_button "Legg på"
+    assert_checked_field "Ja"
     assert_fits_viewport
     click_button "Avgi spådom"
     assert_selector "[role=status]", text: "Du spådde: Ja."
     assert_checked_field "Ja"
     assert_fits_viewport
 
+    click_link "Alle spådommer"
+    assert_current_path spaatelefonen_path
     click_link "Til Krystallkula"
     assert_current_path root_path
     find("#lift").click

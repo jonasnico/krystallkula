@@ -1,5 +1,6 @@
 class Question < ApplicationRecord
   CANCELLATION_REASON_LIMIT = 200
+  RESULT_RULE_LIMIT = 400
 
   belongs_to :author, class_name: "User"
   belongs_to :result_option, class_name: "AnswerOption", optional: true
@@ -9,8 +10,10 @@ class Question < ApplicationRecord
   accepts_nested_attributes_for :answer_options, reject_if: :all_blank, allow_destroy: true
 
   normalizes :title, :source_url, :cancellation_reason, with: -> { _1.strip }
+  normalizes :result_rule, with: -> { _1.strip.presence }
 
   validates :title, presence: { message: "Skriv inn et spørsmål." }
+  validates :result_rule, length: { maximum: RESULT_RULE_LIMIT, message: "Bruk maks %{count} tegn på fasitregelen." }, allow_nil: true
   validates :locks_at, comparison: { greater_than: -> { Time.current }, message: "Velg en frist i framtiden." },
     if: -> { new_record? || will_save_change_to_locks_at? }
   validates :answer_options, length: { minimum: 2, message: "Legg inn minst to svaralternativer." }
