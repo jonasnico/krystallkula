@@ -40,10 +40,9 @@ header {
 }
 
 .wordmark {
-  gap: 0.5rem;
+  width: 100%;
   font: italic 900 clamp(2rem, 8vw, 2.75rem)/1 var(--display);
   letter-spacing: -0.07em;
-  text-decoration: none;
   text-shadow: 0 2px #b3441a, 0 4px #502416;
 }
 
@@ -72,11 +71,9 @@ main {
   display: none;
 }
 
-.service {
-  font: bold 0.875rem var(--mono);
+.portal-link {
+  gap: 0.5rem;
   color: var(--amber);
-  margin: 0;
-  width: 100%;
 }
 
 .cradle {

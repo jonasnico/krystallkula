@@ -39,7 +39,8 @@ stille. Små hemmeligheter skal være frivillige, også for førstegangsbesøken
 
 ## Spådomsetaten · kontor 101
 
-**Rikstelefonen til det hinsidige.** Etablert 1976. Fremtiden har siden vært under utredning.
+Spådomsetaten er avsenderen. Spåtelefonen står på typeskiltet.
+Øyet og «Til Krystallkula» viser veien tilbake til portalen.
 
 Operatøren tar klarsyn på største
 alvor, selv når saken gjelder tre centimeter snø på Blindern. Målet er at en venn

@@ -25,12 +25,11 @@
         <%= yield :masthead %>
       <% else %>
         <%= render "layouts/poster" %>
-        <%= link_to root_path, class: "wordmark" do %>
-          <%= image_tag "icon.svg", alt: "", size: "48x48" %>
-          Krystallkula
+        <div class="wordmark">Spådomsetaten</div>
+        <%= link_to root_path, class: "portal-link" do %>
+          <%= image_tag "icon.svg", alt: "", size: "28x28" %>
+          Til Krystallkula
         <% end %>
-        <p class="service">Rikstelefonen til det hinsidige</p>
-        <%= link_to "Til portalen", root_path %>
       <% end %>
       <% if authenticated? %>
         <div class="account">
