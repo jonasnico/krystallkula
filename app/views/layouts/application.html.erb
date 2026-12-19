@@ -10,9 +10,9 @@
 
     <%= yield :head %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <%= favicon_link_tag "icon.png", type: "image/png" %>
+    <%= favicon_link_tag "icon.svg", type: "image/svg+xml" %>
+    <%= favicon_link_tag "icon.png", rel: "apple-touch-icon", type: "image/png" %>
 
     <%= stylesheet_link_tag controller_name == "portal" ? "portal" : "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
@@ -24,10 +24,10 @@
         <%= yield :masthead %>
       <% else %>
         <%= link_to root_path, class: "wordmark" do %>
-          <%= image_tag "/icon.svg", alt: "", size: "48x48" %>
+          <%= image_tag "icon.svg", alt: "", size: "48x48" %>
           Krystallkula
         <% end %>
-        <%= link_to "Til portalen", root_path if authenticated? %>
+        <%= link_to "Til portalen", root_path %>
       <% end %>
       <% if authenticated? %>
         <div class="account">

@@ -120,7 +120,10 @@
   <section class="board">
     <h2>Etasjetavle</h2>
     <nav aria-label="Kontorer">
-      <a data-office="101" href="<%= spaatelefonen_path %>"><b>101</b><span>Spådomsetaten<small>Åpent · Ring inn en spådom</small></span></a>
+      <a data-office="101" href="<%= spaatelefonen_path %>">
+        <b>101</b>
+        <span>Spådomsetaten<small><%= authenticated? ? "Åpent · Ring inn en spådom" : "Spåtelefonen · Kun med invitasjon" %></small></span>
+      </a>
       <button data-office="102"><b>102</b>Skjebnearkivet</button>
       <button data-office="201"><b>201</b>Orakeltjenesten</button>
       <button data-office="202"><b>202</b>Tilfeldighetsdirektoratet</button>
@@ -129,6 +132,12 @@
     </nav>
     <div class="note" role="status" aria-atomic="true">
       <strong>Fra resepsjonen</strong>
-      <span>Spådomsetaten er åpen. Øvrige kontorer er under utredning. Bank på et vindu for nærmere begrunnelse.</span>
+      <span>
+        <% if authenticated? %>
+          Spådomsetaten er åpen. Øvrige kontorer er under utredning. Bank på et vindu for nærmere begrunnelse.
+        <% else %>
+          Fri adgang til bygget. For å spå, åpne lenka fra verten. Er du vert? Logg inn på kontor 101.
+        <% end %>
+      </span>
     </div>
   </section>
