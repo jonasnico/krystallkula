@@ -2,7 +2,8 @@
 
 Fly.io holder én maskin med 512 MB RAM i gang i Frankfurt også uten trafikk.
 SQLite ligger på et eget volum. Push til `main` deployer etter grønn CI.
-Pull requests kjører bare sjekkene.
+Pull requests og endringer som bare berører `docs/` eller Markdown-filer
+i roten, kjører sjekkene uten deploy.
 
 ## Deploy
 

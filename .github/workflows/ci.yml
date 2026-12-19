@@ -80,11 +80,26 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.changes.outputs.deploy }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '1' }}
+
+      - name: Check for changes outside documentation
+        id: changes
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            bash .github/deploy-changes.sh "$BEFORE" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
@@ -94,8 +109,11 @@ jobs:
       - name: Run tests
         run: bin/rails test
 
+      - name: Run browser tests
+        run: bin/rails test:system
+
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.test.outputs.deploy == 'true'
     needs: [ scan_ruby, scan_js, lint, test ]
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -118,8 +136,12 @@ jobs:
         run: |
           head_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
           if [ "$head_sha" != "$GITHUB_SHA" ]; then
-            echo "Skipping deploy: main has a newer commit."
-            exit 0
+            git fetch --no-tags --depth=1 origin "$head_sha"
+            changes=$(bash .github/deploy-changes.sh "$GITHUB_SHA" "$head_sha")
+            if [ "$changes" = "deploy=true" ]; then
+              echo "Skipping deploy: main has newer application changes."
+              exit 0
+            fi
           fi
           if [ -z "$FLY_API_TOKEN" ]; then
             echo "::error::Set the FLY_API_TOKEN repository secret before deploying."

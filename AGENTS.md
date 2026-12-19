@@ -10,7 +10,8 @@ to a saved prediction in under 20 seconds, without a detour through the portal.
 - Changing UI, copy, sound or motion? Read the relevant section of
   [DESIGN.md](DESIGN.md). Write UI copy in Norwegian Bokmål. Joke about the
   agency, not the player. Use «ansatt» for the internal `host` role.
-- For local setup, see [README.md](README.md). Run Rails through `mise exec --`.
+- For local setup, see [README.md](README.md). Preview all four question states
+  with `mise exec -- bin/rails demo:seed`. For deployment, see [drift](docs/drift.md).
 
 ## Keep these boundaries
 
@@ -26,9 +27,11 @@ to a saved prediction in under 20 seconds, without a detour through the portal.
 ## Delivery
 
 Run the relevant tests, e.g. `mise exec -- bin/rails test test/integration/question_flow_test.rb`,
-and `mise exec -- bin/rubocop` for Ruby changes. For UI work, check the Rails
-page at 320, 928 and 1280 px using the checklist in DESIGN.md.
+and `mise exec -- bin/rubocop` for Ruby changes. For UI work, run
+`mise exec -- bin/rails test:system` (Chrome) and check the changed screen
+at 320, 928 and 1280 px using the checklist in DESIGN.md.
 
-When asked for a PR, branch from updated `main` and use a short English title
-and description. Never merge or push to `main` without explicit approval:
-successful CI on `main` deploys to Fly.io.
+Default to one independent PR per task from updated `main`. Independent PRs
+can run in parallel. Stack only when one change requires another unmerged PR.
+Use a short English title and description. Never merge or push to `main`
+without explicit approval: non-documentation changes deploy after green CI.
