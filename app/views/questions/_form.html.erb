@@ -6,7 +6,7 @@
   </ul>
 <% end %>
 
-<%= form_with model: @question, class: "fields" do |form| %>
+<%= form_with model: @question, class: "fields keys" do |form| %>
   <div class="field">
     <%= form.label :title, "Spørsmål" %>
     <%= form.text_field :title, required: true %>

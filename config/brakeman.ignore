@@ -1,7 +1,7 @@
 {
   "ignored_warnings": [
     {
-      "fingerprint": "f8e85321b52ef64a98628b8dee671f3a8b3a4ffeb82b267d5034d437b3e07361",
+      "fingerprint": "dd279958f507e1958a53c348e6cac5b4553adbe675a57c41cda5f487e5a7068f",
       "check_name": "LinkToHref",
       "file": "app/views/questions/show.html.erb",
       "note": "Question#valid_source requires an HTTPS URI with a host before saving. QuestionFlowTest covers rejection of unsafe source URLs."

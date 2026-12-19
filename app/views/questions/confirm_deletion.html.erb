@@ -1,4 +1,10 @@
-<h1>Slett spørsmål</h1>
-<p>Vil du slette «<%= @question.title %>» permanent?</p>
-<p><%= link_to "Behold spørsmålet", @question %></p>
-<%= button_to "Slett spørsmålet", @question, method: :delete %>
+<div class="glass">
+  <%= render "layouts/signal", label: "Slett spørsmål" %>
+  <h1>Slett spørsmål</h1>
+  <p class="sub">Vil du slette «<%= @question.title %>» permanent?</p>
+</div>
+
+<div class="keys">
+  <%= button_to "Slett spørsmålet", @question, method: :delete, class: "key danger primary" %>
+  <%= link_to "Behold spørsmålet", @question, class: "key primary" %>
+</div>

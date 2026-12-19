@@ -1,16 +1,22 @@
 <% content_for :head, tag.meta(name: "turbo-cache-control", content: "no-cache") %>
 
 <% if @invitation.user %>
-  <h1>Hei, <%= @invitation.user.nickname %>!</h1>
-  <p>Vi har funnet linja di igjen. Alle spådommene dine er i behold.</p>
-  <%= form_with url: invitation_path do |form| %>
+  <div class="glass">
+    <%= render "layouts/signal", label: "Personlig linje" %>
+    <h1>Hei, <%= @invitation.user.nickname %>!</h1>
+    <p class="sub">Vi har funnet linja di igjen. Alle spådommene dine er i behold.</p>
+  </div>
+  <%= form_with url: invitation_path, class: "fields keys" do |form| %>
     <%= hidden_field_tag :token, @token %>
     <%= form.submit "Fortsett med profilen min" %>
   <% end %>
 <% else %>
-  <h1>Hvem har jeg på tråden?</h1>
-  <p>Velg et spånavn. Folkeregisteret har ingen makt her.</p>
-  <%= form_with model: @player, url: invitation_path, class: "fields" do |form| %>
+  <div class="glass">
+    <%= render "layouts/signal", label: "Ny linje" %>
+    <h1>Hvem har jeg på tråden?</h1>
+    <p class="sub">Velg et spånavn. Folkeregisteret har ingen makt her.</p>
+  </div>
+  <%= form_with model: @player, url: invitation_path, class: "fields keys" do |form| %>
     <%= hidden_field_tag :token, @token %>
     <div class="field">
       <%= form.label :nickname, "Kallenavn" %>
@@ -21,7 +27,7 @@
         <p role="alert"><%= @player.errors.map(&:message).to_sentence %></p>
       <% end %>
     </div>
-    <button type="button" id="alias" hidden>La åndene velge navn</button>
+    <button type="button" id="alias" class="key" hidden>La åndene velge navn</button>
     <%= form.submit "Sett meg over" %>
   <% end %>
 <% end %>

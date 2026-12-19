@@ -1,29 +1,39 @@
 <% content_for :head, tag.meta(name: "turbo-cache-control", content: "no-cache") %>
 
-<h1>Invitasjoner</h1>
-<p>Del gruppelenka i chatten. Den varer i én uke. Lager du en ny, stenges den gamle.</p>
-<%= button_to "Lag gruppelenke", invitation_links_path %>
+<div class="glass">
+  <%= render "layouts/signal", label: "Ansatt · Invitasjoner" %>
+  <h1>Invitasjoner</h1>
+  <p class="sub">Del gruppelenka i chatten. Den varer i én uke. Lager du en ny, stenges den gamle.</p>
+</div>
 
-<% @invitations.each do |invitation| %>
-  <% label = invitation.user ? "Personlig lenke til #{invitation.user.nickname}" : "Lenke til gruppechatten" %>
-  <section class="field">
-    <%= label_tag dom_id(invitation), label %>
-    <%= text_field_tag dom_id(invitation), invitation_url(token: invitation.token), readonly: true, autocomplete: "off" %>
-    <button type="button" data-copy="<%= dom_id(invitation) %>" hidden>Kopier lenka</button>
-    <small>Utløper <%= oslo_time_tag invitation.expires_at %>.</small>
-    <%= button_to (invitation.user ? "Steng lenka til #{invitation.user.nickname}" : "Steng gruppelenka"),
-          invitation_link_path(invitation), method: :delete %>
-  </section>
-<% end %>
+<div class="keys">
+  <%= button_to "Lag gruppelenke", invitation_links_path, class: "key dark primary" %>
 
-<h2>Hjelp en spiller tilbake</h2>
-<p>Send den personlige lenka bare til spilleren. Den kan brukes én gang og varer i 30 minutter.</p>
-<% if @players.any? %>
-  <ul>
-    <% @players.each do |player| %>
-      <li><%= button_to "Lag personlig lenke til #{player.nickname}", invitation_links_path, params: { user_id: player.id } %></li>
-    <% end %>
-  </ul>
-<% else %>
-  <p>Ingen har blitt med ennå.</p>
-<% end %>
+  <% @invitations.each do |invitation| %>
+    <% label = invitation.user ? "Personlig lenke til #{invitation.user.nickname}" : "Lenke til gruppechatten" %>
+    <section class="field tray">
+      <%= label_tag dom_id(invitation), label %>
+      <%= text_field_tag dom_id(invitation), invitation_url(token: invitation.token), readonly: true, autocomplete: "off" %>
+      <small>Utløper <%= oslo_time_tag invitation.expires_at %>.</small>
+      <div class="actions">
+        <button type="button" class="key" data-copy="<%= dom_id(invitation) %>" hidden>Kopier lenka</button>
+        <%= button_to (invitation.user ? "Steng lenka til #{invitation.user.nickname}" : "Steng gruppelenka"),
+              invitation_link_path(invitation), method: :delete, class: "key danger" %>
+      </div>
+    </section>
+  <% end %>
+</div>
+
+<section class="tray">
+  <h2>Hjelp en spiller tilbake</h2>
+  <p>Send den personlige lenka bare til spilleren. Den kan brukes én gang og varer i 30 minutter.</p>
+  <% if @players.any? %>
+    <ul class="player-links">
+      <% @players.each do |player| %>
+        <li><%= button_to "Lag personlig lenke til #{player.nickname}", invitation_links_path, params: { user_id: player.id }, class: "key" %></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Ingen har blitt med ennå.</p>
+  <% end %>
+</section>

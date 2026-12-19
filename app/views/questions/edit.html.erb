@@ -1,3 +1,8 @@
-<p><%= link_to "Tilbake til spørsmålet", @question %></p>
-<h1>Endre spørsmål</h1>
+<div class="glass">
+  <%= render "layouts/signal", label: "Endre spørsmål" %>
+  <h1>Endre spørsmål</h1>
+</div>
 <%= render "form", submit_label: "Lagre endringer" %>
+<div class="actions">
+  <%= link_to "Tilbake til spørsmålet", @question, class: "key" %>
+</div>

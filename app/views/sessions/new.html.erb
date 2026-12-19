@@ -1,7 +1,10 @@
-<h1>Ansattinngang</h1>
-<p>Skal du spå? Åpne invitasjonslenka di, eller be en ansatt om en ny.</p>
+<div class="glass">
+  <%= render "layouts/signal", label: "Ansattinngang" %>
+  <h1>Ansattinngang</h1>
+  <p class="sub">Skal du spå? Åpne invitasjonslenka di, eller be en ansatt om en ny.</p>
+</div>
 
-<%= form_with url: session_path, class: "fields" do |form| %>
+<%= form_with url: session_path, class: "fields keys" do |form| %>
   <div class="field">
     <%= form.label :email_address, "E-post" %>
     <%= form.email_field :email_address, required: true, autocomplete: "username", spellcheck: false, value: params[:email_address] %>
