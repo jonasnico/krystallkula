@@ -1,8 +1,5 @@
 # [![Krystallkula](docs/krystallkula.svg)](https://krystallkula.fly.dev/)
 
-Spå om virkelige hendelser med venner. Åpne invitasjonen, velg et spånavn og
-ring inn spådommen. Når fristen går ut, får dere se hva alle svarte.
-
 ## Kjør lokalt
 
 ```sh
